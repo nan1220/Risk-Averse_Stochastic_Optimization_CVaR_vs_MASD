@@ -1,7 +1,7 @@
 
 Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:31:15 2026
 
-Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst2_low_centered_cvar_a0.90_lam5.log"
+Set parameter LogFile to value "<repo>\results\logs\inst2_low_centered_cvar_a0.90_lam5.log"
 Set parameter OutputFlag to value 1
 Set parameter MIPGap to value 0
 Set parameter TimeLimit to value 600
