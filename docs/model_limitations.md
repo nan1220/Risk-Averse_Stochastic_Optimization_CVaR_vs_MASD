@@ -27,6 +27,23 @@ Both padding measures re-solve the second stage with A and M fixed and R closed.
   This is forgone sales in exchange for lower tail cost, not waste. Measure 2 reports it too,
   because it holds sales fixed, so measure 2 alone does not identify waste.
 
+**Two different profit measures.** The *avoidable profit loss* (measure 2) is the profit that
+the recourse LP recovers with the run's own A and M fixed. The *total reduction in expected
+profit* (`E_profit_reduction_vs_RN`) is the drop of E[Π] below the risk-neutral E[Π] of the
+same environment. It also contains design changes and risk trade-offs, so it is at least as
+large and the two are not interchangeable. `table_padding.csv` reports both.
+
+**Extra collection centres.** A run "opens an extra collection centre" when it opens more
+collection centres than the risk-neutral design. These openings occur together with padding,
+but no counterfactual removal test was run, so the necessity of any individual centre for the
+padding (or for the risk reduction) has not been established.
+
+**Terminology.** "Same solution" in the tables means the same facility design and the same
+scenario economics ($Z_s$ and revenue in every scenario, `same_design_and_scenario_economics`).
+Individual flows may still differ; `identical_flows` marks pairs whose flows also agree (max
+absolute difference ≤ 1e-6). "Nondominated" means nondominated among the tested configurations
+of one environment, not a point of the complete mathematical Pareto frontier.
+
 ## L1. Redistributors are dominated (triangle inequality)
 
 **Argument.** Redistributors only forward repaired units (A → R → K) and remanufactured units
@@ -58,7 +75,8 @@ padding device: units are routed the long way in low-cost scenarios to narrow th
 - With a non-monotone criterion it opens frequently:
   - M2: 2, 10, 14, 14 and 15 of 15 environments at λ = 2, 3, 5, 7.5 and 10;
   - M3: 44 of 45 runs (environments × α) at λ = 2, and all 45 from λ = 3.
-- The same runs usually also open extra collection centres, which serve the same purpose.
+- The same runs usually also open extra collection centres. These openings are associated with
+  padding; their individual necessity was not tested (see the classification section).
 
 Every redistributor opening in the dataset is therefore padding at λ > 1. On instance 1 the
 detour flows run through scenarios 5–9 (`figures/scenario_costs_instance1_baseline_exploratory.png`).
@@ -68,15 +86,19 @@ detour flows run through scenarios 5–9 (`figures/scenario_costs_instance1_base
 **Full experiment** (`table_padding.csv`; percentages are of the risk-neutral E[Π] of the
 environment):
 
-| Model, λ | Pure padding | Over-collection | Size |
-|---|---|---|---|
-| M0; M1 at every λ | never | never | M1 changes are risk trade-offs (fewer sales): 2, 30, 42 and 45 of 45 runs at λ = 1, 2, 3, ≥ 5 |
-| M2, λ = 0.5 | never | never | identical to M0 in all 15 environments |
-| M2, λ = 1 | never | 10 of 15 | excess ≤ 231 units, avoidable profit loss ≤ 0.12 % |
-| M2, λ ≥ 2 | 15 of 15 | 15 of 15 | avoidable cost ≤ 3.6M, loss ≤ 0.57 %, excess ≤ 294 units |
-| M3, λ = 0.5 | never | never | identical to M0 in all 45 runs |
-| M3, λ = 1 | 45 of 45 | 45 of 45 | avoidable cost 0.004M–1.3M, loss 0.02–0.69 %, excess 6–1,252 units |
-| M3, λ ≥ 2 | 45 of 45 | 45 of 45 | avoidable cost ≤ 8.4M, loss ≤ 5.1 %, excess ≤ 1,252 units |
+| Model, λ | Pure padding | Over-collection | Size | Total E[Π] reduction vs M0 |
+|---|---|---|---|---|
+| M0; M1 at every λ | never | never | M1 changes are risk trade-offs (fewer sales): 2, 30, 42 and 45 of 45 runs at λ = 1, 2, 3, ≥ 5; measure 2 ≤ 4.9 % | ≤ 4.9 % at λ ≤ 5; 103.4 % at shutdown |
+| M2, λ = 0.5 | never | never | same design and scenario economics as M0 in all 15 environments | 0 |
+| M2, λ = 1 | never | 10 of 15 | excess ≤ 231 units, avoidable profit loss ≤ 0.12 % | ≤ 0.12 % |
+| M2, λ ≥ 2 | 15 of 15 | 15 of 15 | avoidable cost ≤ 3.6M, avoidable loss ≤ 0.57 %, excess ≤ 294 units | ≤ 0.85 % |
+| M3, λ = 0.5 | never | never | same design and scenario economics as M0 in all 45 runs | 0 |
+| M3, λ = 1 | 45 of 45 | 45 of 45 | avoidable cost 0.004M–1.3M, avoidable loss 0.02–0.69 %, excess 6–1,252 units | ≤ 0.69 % |
+| M3, λ ≥ 2 | 45 of 45 | 45 of 45 | avoidable cost ≤ 8.4M, avoidable loss ≤ 5.1 %, excess ≤ 1,252 units | ≤ 5.5 % |
+
+The last column is the total reduction in expected profit, not the avoidable part (see the
+classification section). The maxima of the two measures coincide for M2 and M3 at λ = 1,
+where the design is unchanged; at λ ≥ 2 the total reduction is larger.
 
 **Why over-collection appears at λ = 1.** The risk penalties are computed on operating cost
 $Z$, not on profit. A collected unit earns recycling revenue and adds cost. A slightly
@@ -85,18 +107,25 @@ than it costs. Monotonicity in $Z$ does not exclude this, because revenue moves 
 follows from the approved choice of operating-cost risk (D2, Q9). It is not a bug.
 
 **Why M3 pads already at λ = 1.** At λ = 1 the M3 criterion is $E[R] - F - \mathrm{CVaR}_\alpha(Z)$.
-Costs outside the CVaR tail have zero weight, so:
+An increase of $Z_s$ in a non-tail scenario receives zero marginal weight as long as it leaves
+$\mathrm{CVaR}_\alpha(Z)$ unchanged. Therefore:
 
 - over-collection that adds recycling revenue is profitable however much it costs;
-- the remaining avoidable cost in those scenarios is arbitrary (alternative optima, "weak
-  monotonicity").
+- the remaining avoidable cost in non-tail scenarios is not penalised ("weak monotonicity").
+  Part of the padding measured at λ = 1 may therefore be one of several alternative optima
+  that the solver happened to return, rather than something the criterion strictly prefers.
 
-This is why M3 also opens extra collection centres at λ = 1 in instances 3–5 (24 runs). It is
-the only model whose design changes at λ ≤ 1.
+M3 also opens extra collection centres at λ = 1 in instances 3–5 (24 runs). It is the only
+model whose design changes at λ ≤ 1.
 
 **Effect on the common metrics.**
 
-- M2 never lowers CVaR_0.90(Z) at λ ≤ 1, in any environment.
+- M2 never lowers CVaR_0.90(Z) below the risk-neutral value at λ ≤ 1, in any environment.
+- At λ > 1 (exploratory), M2 lowers it in 34 of 75 runs, by at most 3.21 %: instance 2
+  (5, 4 and 5 runs at baseline, high and low; ≤ 0.09 %), instance 4 (4 per level; ≤ 0.51 %) and
+  instance 5 (3, 3 and 2 runs; ≤ 3.21 %). All 34 runs are also classified as pure padding, so
+  these reductions coexist with avoidable cost and should be interpreted with caution
+  (`table_robustness.csv`).
 - M3 at λ ≤ 1 lowers it in 5 of the 15 environments, and only slightly: instance 3 at
   baseline by 1.9 % and at low by 1.0 %, and instance 4 at every level by 0.5 %.
 - Instead, M3 lowers CVaR − E by raising $E[Z]$: on instance 1 at λ = 3, $Z_s$ is levelled at
@@ -134,8 +163,12 @@ They are never dropped silently.
 **Numerical note.** In 33 of the 84 shutdown runs, λ·F produces objective coefficients up to
 about 1.5e9. Gurobi then warns "max constraint violation exceeds tolerance". The residual is in the
 CVaR constraint (27a): at most 6.9e-5 in absolute terms, 2e-12 relative to Z. Independent
-recomputation confirms the objective, the penalty and constraints (1)–(16) within 1e-12. So
-this is a tolerance message, not a loss of optimality.
+recomputation confirms the objective, the penalty and constraints (1)–(16) within 1e-12.
+In addition, an independent analytical calculation for all 84 shutdown solutions (nothing
+open, so all demand is shortage and $Z_s$ is known in closed form) reproduces the reported
+objectives within 0.001 (max 6.1e-4) and the best bounds within about 0.0035 (max 3.45e-3),
+in absolute terms on objectives of order 1e8. So the warning is a tolerance message, not a
+loss of optimality. It is kept here as a disclosure.
 
 ## L4. Scope of the instances
 
@@ -168,8 +201,11 @@ So both solutions are optimal for both α. This holds for M1 and M3 alike.
 - CVaR_0.90(Z) = CVaR_0.95(Z) = max Z in 706 of 750 runs. The worst scenario usually has
   mid returns and a high price, with p ≥ 0.105 at every level, or worst-cost scenarios are
   levelled to a tie by M3.
-- α = 0.90 vs 0.95 for M1 and M3: equivalent in 205 of 210 pairs, i.e. identical in 194 and
-  equal-valued alternative optima in 11.
+- α = 0.90 vs 0.95 for M1 and M3: mutually optimal in 205 of 210 pairs. Of these, 194 have
+  the same design and scenario economics and 11 are equal-valued alternative optima. Among the
+  194, 141 also have identical flows and 53 differ in individual flows only (max absolute flow
+  difference > 1e-6; still 53 at a threshold of 1 unit). "Same solution" here therefore means
+  economic equivalence, not identical flows.
   - The sufficient condition (q ≥ 0.10 for both solutions) holds in 202 pairs, and all of them
     are equivalent. Over all α pairs, 428 of 428 pairs that meet the condition are equivalent.
   - The 5 non-equivalent pairs are all on instance 3 (baseline and low) at λ ≤ 1. There the
@@ -179,6 +215,6 @@ So both solutions are optimal for both α. This holds for M1 and M3 alike.
   environments, and M3 at λ = 1 differs in all 15.
 
 **Status.** This follows from the nine-scenario distribution and is not a bug. α = 0.95 adds
-almost no information beyond α = 0.90 on these instances. Whether to drop it in the reporting
-is for the user to decide; the roadmap allows it only if solutions are identical at every
-uncertainty level, which is not strictly the case (5 exceptions).
+little information beyond α = 0.90 on these instances, but it is not redundant: 5 pairs are
+not equivalent, and 53 equivalent pairs differ in flows. All three α values are kept in the
+reporting.

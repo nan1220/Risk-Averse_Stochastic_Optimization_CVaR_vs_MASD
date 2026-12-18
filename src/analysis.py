@@ -9,7 +9,8 @@ alpha equivalence, distinct solutions with profit-risk efficiency, facility summ
   table_computational.csv     roadmap output 5: status, gap, runtime, nodes, memory, residuals
   table_robustness.csv        roadmap output 4: key indicators for every instance and level
   table_lambda_le1.csv        lambda <= 1 comparison against risk-neutral on common metrics
-  table_efficiency.csv        how many of each model's solutions are profit-risk efficient
+  table_efficiency.csv        how many of each model's outcomes are nondominated in (E[Pi], risk)
+                              among the tested configurations (not the complete Pareto frontier)
   table_padding.csv           L1/L2: R openings, pure padding, over-collection, trade-offs
   table_shutdown.csv          L3: mean-CVaR shutdown threshold per environment and alpha
   table_alpha.csv             L5: alpha equivalence and the tied worst-cost probability
@@ -25,6 +26,11 @@ Classification of a solution (against the risk-neutral solution of the same envi
   pure padding      avoidable operating cost at unchanged revenue (measure 1) or an open R
   over-collection   avoidable profit loss at unchanged sales with units held as excess (measure 2)
   risk trade-off    fewer units sold than risk-neutral, no excess (forgone sales, not waste)
+Avoidable profit loss (measure 2, same design and sales) is not the same as the total reduction
+in E[Pi] relative to risk-neutral (E_profit_reduction_vs_RN); both are reported. Extra collection
+centres are recorded as associated with padding; whether each one is needed for it was not tested.
+"Same solution" means the same design and scenario economics (Z_s, R_s); individual flows can
+differ (identical_flows). "Nondominated" refers to the tested configurations only.
 """
 
 import glob
@@ -63,7 +69,7 @@ def classify(ps, base):
     ps["over_collection"] = ps["wasteful_activity"] & (ps["E_excess"] > 1e-6)
     ps["risk_trade_off"] = (ps["E_sold"] < base["E_sold"] - 1e-6) & ~ps["over_collection"]
     ps["R_open"] = ps["y_R"].str.contains("1")
-    ps["extra_A"] = ps["y_A"].apply(lambda a: any(x == "1" and y == "0" for x, y in zip(a, base["y_A"])))
+    ps["extra_collection_centre_open"] = ps["y_A"].apply(lambda a: any(x == "1" and y == "0" for x, y in zip(a, base["y_A"])))
     return ps
 
 
@@ -88,7 +94,7 @@ def main():
         ps["run_id"] = g.loc[ps.index, "run_id"]
         ps = classify(ps, base)
         pad.append(ps.assign(**env))
-        ae = pa.alpha_equivalence(g, sg)
+        ae = pa.alpha_equivalence(g, sg, out / "runs")
         t = g.set_index(["model", "lambda", "alpha"])["p_tied_worst"]
         ae["p_tied_worst_1"] = [t[(m, l, a)] for m, l, a in zip(ae["model"], ae["lambda"], ae["alpha_1"])]
         ae["p_tied_worst_2"] = [t[(m, l, a)] for m, l, a in zip(ae["model"], ae["lambda"], ae["alpha_2"])]
@@ -123,6 +129,11 @@ def main():
                                                f"/{int(((ae['alpha_1'] == 0.9) & (ae['alpha_2'] == 0.95)).sum())}")
         r["alpha_080_090_equivalent_pairs"] = (f"{int(ae.loc[(ae['alpha_1'] == 0.8) & (ae['alpha_2'] == 0.9), 'mutually_optimal_within_gap'].sum())}"
                                                f"/{int(((ae['alpha_1'] == 0.8) & (ae['alpha_2'] == 0.9)).sum())}")
+        for m, tag in [("mean_masd", "M2"), ("centered_cvar", "M3")]:
+            gm = g[(g["model"] == m) & (g["lambda"] > 1)]
+            red = 100 * (1 - gm["CVaR_Z_0.90"] / base["CVaR_Z_0.90"])
+            r[f"{tag}_runs_lambda_gt1_reducing_CVaR090"] = int((red > 1e-6).sum())
+            r[f"{tag}_max_CVaR090_reduction_pct_lambda_gt1"] = float(max(red.max(), 0.0))
         r["share_runs_CVaR090_eq_CVaR095"] = float(np.isclose(g["CVaR_Z_0.90"], g["CVaR_Z_0.95"], rtol=1e-9).mean())
         for m, tag in [("mean_cvar", "M1"), ("mean_masd", "M2"), ("centered_cvar", "M3")]:
             gm = g[(g["model"] == m) & (g["lambda"] <= 1)]
@@ -141,7 +152,7 @@ def main():
                         "CVaR_loss_090_change_M": (x["CVaR_loss_0.90"] - base["CVaR_loss_0.90"]) / M,
                         "E_operating_cost_change_pct": 100 * (x["E_operating_cost"] / base["E_operating_cost"] - 1),
                         "E_excess": x["E_excess"], "extra_collected": x["E_collected"] - base["E_collected"],
-                        "same_as_RN": pa.same_solution(base, x, sg)})
+                        "same_design_and_economics_as_RN": pa.same_solution(base, x, sg)})
 
     pad, pairs, tails = pd.concat(pad), pd.concat(pairs), pd.concat(tails)
     sols, sols_le1, facs = pd.concat(sols), pd.concat(sols_le1), pd.concat(facs)
@@ -173,11 +184,13 @@ def main():
 
     # ---- padding classification (L1, L2) ----
     padt = pad.groupby(["model", "lambda"]).agg(
-        runs=("run_id", "size"), R_open=("R_open", "sum"), extra_A=("extra_A", "sum"),
+        runs=("run_id", "size"), R_open=("R_open", "sum"),
+        extra_collection_centre_open=("extra_collection_centre_open", "sum"),
         pure_padding=("pure_padding", "sum"), over_collection=("over_collection", "sum"),
         risk_trade_off=("risk_trade_off", "sum"),
         max_avoidable_operating_cost_M=("E_avoidable_operating_cost", lambda s: s.max() / M),
         max_avoidable_profit_loss_pct=("avoidable_profit_loss_pct_of_E_profit", "max"),
+        max_E_profit_reduction_vs_RN_pct=("E_profit_reduction_vs_RN_pct", "max"),
         max_E_excess=("E_excess", "max")).reset_index()
     padt.to_csv(tab / "table_padding.csv", index=False)
 
@@ -192,7 +205,9 @@ def main():
     # ---- alpha (L5) ----
     pairs["pair"] = pairs["alpha_1"].map("{:.2f}".format) + "-" + pairs["alpha_2"].map("{:.2f}".format)
     alt = pairs.groupby(["model", "pair", "lambda"]).agg(
-        environments=("instance", "size"), same_solution=("same_solution", "sum"),
+        environments=("instance", "size"),
+        same_design_and_scenario_economics=("same_design_and_scenario_economics", "sum"),
+        identical_flows=("identical_flows", "sum"),
         mutually_optimal=("mutually_optimal_within_gap", "sum"),
         both_tails_in_tied_worst_set=("both_tails_in_tied_worst_set", "sum")).reset_index()
     implication = pairs.loc[pairs["both_tails_in_tied_worst_set"], "mutually_optimal_within_gap"]
@@ -204,9 +219,9 @@ def main():
         S = S[~S["models"].str.contains("risk_neutral")]          # solutions that differ from risk-neutral
         for m in ["mean_cvar", "mean_masd", "centered_cvar"]:
             Sm = S[S["models"].str.contains(m)]
-            row = {"scope": scope, "model": m, "distinct_solutions_not_RN": len(Sm)}
+            row = {"scope": scope, "model": m, "distinct_outcomes_not_RN": len(Sm)}
             for col in RISK:
-                row[f"efficient_{col}"] = int(Sm[f"efficient_{col}"].sum())
+                row[f"nondominated_{col}"] = int(Sm[f"nondominated_{col}"].sum())
             eff.append(row)
     eff = pd.DataFrame(eff)
     eff.to_csv(tab / "table_efficiency.csv", index=False)
@@ -216,16 +231,17 @@ def main():
     lv_title = lambda lv: f"{lv} uncertainty"
     two = {"CVaR_Z_0.90": "CVaR_0.90(Z) (million)", "MASD_Z": "MASD(Z) (million)"}
     vz.frontier_grid(r1, fig / "frontier_instance1.png",
-                     f"Profit–risk frontiers, instance {main_inst} (main); points in λ order", two, "level", levels, lv_title)
+                     f"Profit–risk outcomes of the tested configurations, instance {main_inst} (main); points in λ order"
+                     "\n(lines connect λ values; not a complete Pareto frontier)", two, "level", levels, lv_title)
     vz.frontier_grid(r1, fig / "frontier_instance1_with_shutdown.png",
-                     f"Profit–risk frontiers, instance {main_inst}, including shutdown solutions", two, "level", levels,
+                     f"Profit–risk outcomes of the tested configurations, instance {main_inst}, including shutdown solutions", two, "level", levels,
                      lv_title, include_closed=True)
     vz.frontier_grid(r1, fig / "frontier_instance1_secondary.png",
-                     f"Total-cost and profit-loss risk (secondary metrics), instance {main_inst}",
+                     f"Total-cost and profit-loss risk (secondary metrics) of the tested configurations, instance {main_inst}",
                      {"CVaR_T_0.90": "CVaR_0.90(F + Z) (million)", "CVaR_loss_0.90": "CVaR_0.90(profit loss) (million)"},
                      "level", levels, lv_title)
     vz.frontier_grid(res[res["level"] == "baseline"], fig / "frontier_robustness_baseline.png",
-                     "Robustness: profit–risk frontiers of all five instances, baseline uncertainty", two, "instance",
+                     "Robustness: profit–risk outcomes of the tested configurations, all five instances, baseline uncertainty", two, "instance",
                      sorted(res["instance"].unique()), lambda i: f"instance {i}")
     for lv in levels:
         vz.facility_openings(r1[r1["level"] == lv], fig / f"facility_instance1_{lv}.png",

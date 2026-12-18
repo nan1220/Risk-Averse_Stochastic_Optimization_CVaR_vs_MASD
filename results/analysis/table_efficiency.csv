@@ -1,4 +1,4 @@
-scope,model,distinct_solutions_not_RN,efficient_CVaR_Z_0.90,efficient_MASD_Z,efficient_CVaR_T_0.90,efficient_CVaR_loss_0.90,efficient_MASD_loss,efficient_max_Z
+scope,model,distinct_outcomes_not_RN,nondominated_CVaR_Z_0.90,nondominated_MASD_Z,nondominated_CVaR_T_0.90,nondominated_CVaR_loss_0.90,nondominated_MASD_loss,nondominated_max_Z
 lambda <= 1,mean_cvar,2,2,0,2,0,2,2
 lambda <= 1,mean_masd,14,0,14,0,0,0,0
 lambda <= 1,centered_cvar,48,3,4,3,0,9,3

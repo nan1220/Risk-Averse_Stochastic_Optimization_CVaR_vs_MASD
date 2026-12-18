@@ -1,4 +1,4 @@
-instance,level,model,alpha,lambda,E_profit_change_pct,CVaR_Z_090_change_pct,MASD_Z_change_pct,CVaR_T_090_change_pct,CVaR_loss_090_change_M,E_operating_cost_change_pct,E_excess,extra_collected,same_as_RN,pure_padding,over_collection,risk_trade_off,E_avoidable_operating_cost,E_avoidable_profit_loss
+instance,level,model,alpha,lambda,E_profit_change_pct,CVaR_Z_090_change_pct,MASD_Z_change_pct,CVaR_T_090_change_pct,CVaR_loss_090_change_M,E_operating_cost_change_pct,E_excess,extra_collected,same_design_and_economics_as_RN,pure_padding,over_collection,risk_trade_off,E_avoidable_operating_cost,E_avoidable_profit_loss
 1,baseline,risk_neutral,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.2737367544323207e-14,0.0,True,False,False,False,0.10412811301648617,3.5762786865234374e-08
 1,baseline,mean_cvar,0.8,0.5,0.0,-4.440892098500626e-14,-6.661338147750939e-14,-3.3306690738754696e-14,0.0,-1.1102230246251565e-14,-3.1832314562052485e-14,0.0,True,False,False,False,0.10412809379398823,3.5762786865234374e-08
 1,baseline,mean_cvar,0.8,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,False,False,False,0.10412811301648617,3.5762786865234374e-08

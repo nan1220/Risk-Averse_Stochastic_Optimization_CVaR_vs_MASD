@@ -9,9 +9,11 @@ results/pilot/ (tables) and figures/pilot/ (preliminary figures):
     checks.csv              completeness, per-run checks, monotonicity in lambda (cross-run)
     facility_summary.csv    design per setting, first lambda at which each design appears
     padding_summary.csv     avoidable cost, avoidable profit loss, over-collection, R openings
-    alpha_equivalence.csv   same lambda, different alpha: same solution? alternative optimum?
+    alpha_equivalence.csv   same lambda, different alpha: same design and scenario economics?
+                            identical flows? mutually optimal (alternative optima)?
     cvar_tail.csv           per run: CVaR_Z at each alpha vs. worst-case cost, worst scenario
-    solutions.csv           distinct solutions, common metrics, profit-risk efficiency flags
+    solutions.csv           distinct outcomes (design + scenario economics), common metrics,
+                            flags for outcomes nondominated among the tested configurations
     solver_summary.csv      runtime, gap, nodes, memory; projection to the full grid
     solver_resolve.csv      the same 50 settings re-solved with MIPGap = 0 (diagnostic for the archived
                             MIPGap = 1e-4 pilot; redundant since config.yaml uses MIPGap = 0;
@@ -19,6 +21,7 @@ results/pilot/ (tables) and figures/pilot/ (preliminary figures):
 """
 
 import argparse
+import json
 
 import numpy as np
 import pandas as pd
@@ -31,7 +34,8 @@ from validate_risk_averse import cross_checks
 
 LEVEL = "baseline"
 DESIGN_COLS = {"y_A": str, "y_M": str, "y_R": str}
-REL_SAME = 1e-6          # two solutions are the same if every Z_s and R_s agrees to this relative tolerance
+REL_SAME = 1e-6          # same scenario economics: every Z_s and R_s agrees to this relative tolerance
+FLOW_SAME = 1e-6         # identical flows: every individual flow agrees to this absolute tolerance
 
 
 def load(cfg):
@@ -44,13 +48,27 @@ def load(cfg):
     return inst_no, res, scen
 
 
+def flows(rid, runs_dir):
+    with open(runs_dir / f"{rid}.json", encoding="utf-8") as f:
+        det = json.load(f)
+    return {(at, i, j, u, s): v for at, rows in det["flows_[i,j,u,s,value]"].items() for i, j, u, s, v in rows}
+
+
+def max_flow_diff(rid_a, rid_b, runs_dir):
+    """Largest absolute difference of any individual flow between two runs (detail files)."""
+    fa, fb = flows(rid_a, runs_dir), flows(rid_b, runs_dir)
+    return max([abs(fa.get(k, 0.0) - fb.get(k, 0.0)) for k in set(fa) | set(fb)], default=0.0)
+
+
 def zr(scen, rid):
     g = scen[scen["run_id"] == rid].sort_values("scenario")
     return g["Z"].to_numpy(), g["R"].to_numpy(), g["Pi"].to_numpy()
 
 
 def same_solution(a, b, scen):
-    """Same design and the same scenario costs and revenues (relative tolerance REL_SAME)."""
+    """Economic equivalence: same facility design and the same scenario costs Z_s and revenues R_s
+    (relative tolerance REL_SAME). Individual transportation flows may still differ (alternative
+    optimal flow patterns with the same economics); see identical_flows()."""
     if (a["y_A"], a["y_M"], a["y_R"]) != (b["y_A"], b["y_M"], b["y_R"]):
         return False
     za, ra, _ = zr(scen, a["run_id"])
@@ -110,7 +128,11 @@ def padding_summary(res):
               "padding", "wasteful_activity"]].copy()
     ps["extra_fixed_cost_vs_RN"] = res["fixed_cost"] - base["fixed_cost"]
     ps["extra_collected_vs_RN"] = res["E_collected"] - base["E_collected"]
+    # avoidable profit loss (measure 2, same design and sales) is only part of the total
+    # reduction in E[Pi] relative to the risk-neutral solution; the two are reported separately
     ps["avoidable_profit_loss_pct_of_E_profit"] = 100 * ps["E_avoidable_profit_loss"] / base["E_profit"]
+    ps["E_profit_reduction_vs_RN"] = base["E_profit"] - res["E_profit"]
+    ps["E_profit_reduction_vs_RN_pct"] = 100 * ps["E_profit_reduction_vs_RN"] / base["E_profit"]
     ps["beyond_abs_gap"] = ps["E_avoidable_profit_loss"] > ps["abs_gap"]
 
     def mechanism(r):
@@ -121,7 +143,7 @@ def padding_summary(res):
         if r["avoidable_fixed_cost_R"] > 0:
             m.append("R opened, flow routed via R")
         if any(a == "1" and b == "0" for a, b in zip(r["y_A"], base["y_A"])):
-            m.append("extra collection centre")
+            m.append("extra collection centre (associated with padding; necessity not tested)")
         if r["E_excess"] > 1e-6 and r["wasteful_activity"]:
             m.append("over-collection held as excess")
         if r["padding"] and not m:
@@ -136,7 +158,11 @@ def padding_summary(res):
     return ps.sort_values(["model", "alpha", "lambda"])
 
 
-def alpha_equivalence(res, scen):
+def alpha_equivalence(res, scen, runs_dir=None):
+    """Pairs of alpha at the same model and lambda. same_design_and_scenario_economics is the
+    economic equivalence of same_solution(); identical_flows compares every individual flow
+    (needs runs_dir); mutually_optimal: each solution is optimal (within the gaps) for the other
+    alpha as well (alternative optima)."""
     rows = []
     for model in ["mean_cvar", "centered_cvar"]:
         g = res[res["model"] == model]
@@ -159,12 +185,16 @@ def alpha_equivalence(res, scen):
                     tol_b, tol_a = b["abs_gap"] + a["abs_gap"] + 1.0, a["abs_gap"] + b["abs_gap"] + 1.0
                     rows.append({"model": model, "lambda": lam, "alpha_1": a["alpha"], "alpha_2": b["alpha"],
                                  "same_design": (a["y_A"], a["y_M"], a["y_R"]) == (b["y_A"], b["y_M"], b["y_R"]),
-                                 "same_solution": same_solution(a, b, scen),
+                                 "same_design_and_scenario_economics": same_solution(a, b, scen),
+                                 "max_abs_flow_diff": (max_flow_diff(a["run_id"], b["run_id"], runs_dir)
+                                                       if runs_dir is not None else np.nan),
                                  "max_abs_diff_Z_s": float(np.abs(za - zb).max()),
                                  "diff_E_profit": float(b["E_profit"] - a["E_profit"]),
                                  "sol1_loss_under_alpha2": loss_ab, "sol2_loss_under_alpha1": loss_ba,
                                  "mutually_optimal_within_gap": bool(loss_ab <= tol_b and loss_ba <= tol_a)})
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    out["identical_flows"] = out["same_design_and_scenario_economics"] & (out["max_abs_flow_diff"] <= FLOW_SAME)
+    return out
 
 
 def cvar_tail(res, scen):
@@ -179,7 +209,9 @@ def cvar_tail(res, scen):
 
 
 def distinct_solutions(res, scen, risk_cols):
-    """Group runs with the same solution; flag solutions on the (E[Pi], risk) efficient set."""
+    """Group runs with the same outcome (design and scenario economics, see same_solution) and flag
+    outcomes that are nondominated in (E[Pi], risk) among the tested configurations of this data
+    set. This is not the complete mathematical Pareto frontier of the model."""
     groups = []
     for _, r in res.sort_values(["model", "alpha", "lambda"]).iterrows():
         for g in groups:
@@ -206,7 +238,7 @@ def distinct_solutions(res, scen, risk_cols):
             dominated = ((sol["E_profit"] >= a["E_profit"] - tol) & (sol[col] <= a[col] + tol)
                          & ((sol["E_profit"] > a["E_profit"] + tol) | (sol[col] < a[col] - tol))).any()
             eff.append(not dominated)
-        sol[f"efficient_{col}"] = eff
+        sol[f"nondominated_{col}"] = eff
     return sol
 
 
@@ -284,7 +316,7 @@ def main():
     ck = checks(cfg, inst_no, res, scen)
     fs = facility_summary(res)
     ps = padding_summary(res)
-    ae = alpha_equivalence(res, scen)
+    ae = alpha_equivalence(res, scen, ROOT / cfg["paths"]["results_dir"] / "runs")
     sol = distinct_solutions(res, scen, risk_cols)
     ss = solver_summary(cfg, res)
     ck.to_csv(tab / "checks.csv", index=False)
@@ -316,8 +348,9 @@ def main():
     print("\n" + ss.to_string())
     print(f"\ndistinct solutions: {len(sol)}")
     print(sol[["solution", "n_runs", "models", "y_A", "y_M", "y_R", "E_profit", "CVaR_Z_0.90", "MASD_Z",
-               "CVaR_T_0.90", "CVaR_loss_0.90"] + [c for c in sol if c.startswith("efficient_")]].to_string(index=False))
-    print("\nalpha pairs: same solution", int(ae["same_solution"].sum()), "/", len(ae),
+               "CVaR_T_0.90", "CVaR_loss_0.90"] + [c for c in sol if c.startswith("nondominated_")]].to_string(index=False))
+    print("\nalpha pairs: same design and scenario economics", int(ae["same_design_and_scenario_economics"].sum()),
+          "/", len(ae), "; identical flows", int(ae["identical_flows"].sum()),
           "; mutually optimal within gap", int(ae["mutually_optimal_within_gap"].sum()), "/", len(ae))
     print("CVaR_Z = max Z in", {a: int(ct[f"CVaR_Z_{a}_equals_max_Z"].sum()) for a in ["0.80", "0.90", "0.95"]},
           "of", len(ct), "runs")

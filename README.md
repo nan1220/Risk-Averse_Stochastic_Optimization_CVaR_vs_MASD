@@ -36,6 +36,11 @@ pip install -r requirements.txt
 python src/data.py
 ```
 
+`requirements.txt` pins the versions used (Python 3.14, gurobipy 14.0.0, numpy 2.5.5,
+pandas 3.1.2, matplotlib 3.11.2, PyYAML 6.0.3). Keep them: the setup fingerprint includes the
+`repr` of the scenario probabilities read from CSV, so a different parser version could change
+the fingerprint without any change to the data.
+
 Writes `data/instance_1.json` … `instance_5.json` (instance 1 is the main instance),
 `data/instance_small.json` (one site per echelon, for hand checks), `data/scenarios.csv`,
 `data/instance_summary.csv` and `data/validation_checks.csv`, and stops if any check fails.
@@ -64,7 +69,10 @@ are in `docs/model_limitations.md`.
 ## Settings (frozen after the pilot)
 
 `config.yaml`: Gurobi 14.0.0 (academic licence), extensive form, MIPGap = 0, TimeLimit = 600 s,
-default Gurobi parameters otherwise, runs one after another. The first pilot with
+default Gurobi parameters otherwise. Configurations are solved sequentially, one after
+another, but each solve uses Gurobi's default internal thread setting (`Threads = 0`, recorded
+as `threads_param`; Gurobi then chooses the number of threads, up to 32 on the machine used).
+Runtimes are therefore wall-clock times of a multi-threaded solver. The first pilot with
 MIPGap = 1e-4 is archived in `results/archive/pilot_mipgap_1e-4/` (with its figures in
 `figures/archive/`); it is not part of the dataset. The gap was set to 0 because 1e-4 let some
 runs stop up to 1.1e5 short of the optimum, which hid small effects (e.g. 0.88M of
@@ -126,14 +134,30 @@ Outputs of `analysis.py` (roadmap Phase 5):
 
 | Output | Files |
 |---|---|
-| 1 Profit–risk frontiers (instance 1, three levels; CVaR and MASD; α by line style) | `figures/frontier_instance1.png`, `..._with_shutdown.png`, `..._secondary.png` (total-cost and profit-loss risk) |
+| 1 Profit–risk outcomes of the tested configurations (instance 1, three levels; CVaR and MASD; α by line style) | `figures/frontier_instance1.png`, `..._with_shutdown.png`, `..._secondary.png` (total-cost and profit-loss risk) |
 | 2 Facility decisions as λ rises | `figures/facility_instance1_<level>.png`, `results/analysis/table_facility_instance1.csv` |
 | 3 Scenario cost distributions | `figures/scenario_costs_instance1_baseline_lambda1.png`, `..._exploratory.png` |
 | 4 Robustness across instances | `results/analysis/table_robustness.csv`, `figures/frontier_robustness_baseline.png` |
 | 5 Computational table | `results/analysis/table_computational.csv` |
 | Findings L1–L5 | `table_padding.csv`, `table_shutdown.csv`, `table_alpha.csv`, `table_lambda_le1.csv`, `table_efficiency.csv` |
 
-Shutdown solutions (mean–CVaR with nothing open) are listed under each zoomed frontier panel
+Shutdown solutions (mean–CVaR with nothing open) are listed under each zoomed panel
 and plotted in `frontier_instance1_with_shutdown.png`. Hollow markers indicate λ > 1 for
 mean–MASD and centered CVaR, which is exploratory. Structural findings are in
 `docs/model_limitations.md`.
+
+**Reading the tables.**
+
+- *Nondominated* (`nondominated_*` in `table_efficiency.csv`) means nondominated among the
+  tested configurations of one environment (E[Π] against one risk metric). The plotted points
+  connect λ values; they are not the complete mathematical Pareto frontier.
+- *Same solution* means the same facility design and scenario economics
+  (`same_design_and_scenario_economics`: equal $Z_s$ and revenue in every scenario).
+  Individual flows may still differ; `identical_flows` marks pairs whose flows also agree.
+- *Avoidable profit loss* (padding measure 2) is the profit recoverable by re-optimising flows
+  with the design fixed. *Total reduction in expected profit* (`E_profit_reduction_vs_RN`) is
+  the drop below the risk-neutral E[Π] and also contains design changes and risk trade-offs.
+  The two are reported separately.
+- `extra_collection_centre_open` marks runs that open more collection centres than the
+  risk-neutral design. These openings are associated with padding; their individual necessity
+  was not tested by counterfactual removal.
