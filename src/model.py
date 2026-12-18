@@ -204,10 +204,14 @@ def build_model(inst, p, model_name, lam=0.0, alpha=None, name=None):
     return md
 
 
-def solve(md, solver_cfg, output=False):
-    """Apply the solver settings from config.yaml, optimise and return the solve record."""
+def solve(md, solver_cfg, output=False, log_file=None):
+    """Apply the solver settings from config.yaml, optimise and return the solve record.
+    log_file: optional path for the Gurobi log (written without printing to the console)."""
     m = md["model"]
-    m.Params.OutputFlag = 1 if output else 0
+    m.Params.LogToConsole = 1 if output else 0
+    if log_file is not None:
+        m.Params.LogFile = str(log_file)
+    m.Params.OutputFlag = 1 if (output or log_file is not None) else 0
     for key, value in solver_cfg.items():
         m.setParam(key, value)
     m.optimize()
@@ -226,7 +230,13 @@ def solve(md, solver_cfg, output=False):
             "best_bound": attr("ObjBound"),
             "mip_gap": m.MIPGap if has_solution else float("nan"),
             "gurobi_version": ".".join(map(str, gp.gurobi.version())),
-            "num_vars": m.NumVars, "num_bin_vars": m.NumBinVars, "num_constrs": m.NumConstrs}
+            "num_vars": m.NumVars, "num_bin_vars": m.NumBinVars, "num_constrs": m.NumConstrs,
+            "node_count": attr("NodeCount"), "iter_count": attr("IterCount"),
+            "work": attr("Work"), "max_mem_gb": attr("MaxMemUsed"),
+            # Gurobi's own residuals of the returned solution (numerical tolerance, not optimality)
+            "gurobi_max_vio": attr("MaxVio") if has_solution else float("nan"),
+            "gurobi_int_vio": attr("IntVio") if has_solution else float("nan"),
+            "threads_param": m.Params.Threads}
 
 
 def extract_solution(md):

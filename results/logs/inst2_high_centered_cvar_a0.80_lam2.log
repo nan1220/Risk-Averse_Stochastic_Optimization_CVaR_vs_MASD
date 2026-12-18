@@ -1,0 +1,81 @@
+
+Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:31:40 2026
+
+Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst2_high_centered_cvar_a0.80_lam2.log"
+Set parameter OutputFlag to value 1
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 600
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 11.0 (26300.2))
+
+CPU model: AMD Ryzen 9 9955HX 16-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 16 physical cores, 32 logical processors, using up to 32 threads
+
+Non-default parameters:
+TimeLimit  600
+MIPGap  0
+LogToConsole  0
+
+Optimize a model with 642 rows, 2185 columns and 8088 nonzeros (Max)
+Model fingerprint: 0x320ef353
+Model has 2185 linear objective coefficients
+Variable types: 2170 continuous, 15 integer (15 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 4e+04]
+  Objective range  [8e-01, 1e+08]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e+00, 2e+04]
+
+Found heuristic solution: objective -8.30975e+08
+Presolve removed 132 rows and 75 columns
+Presolve time: 0.01s
+Presolved: 510 rows, 2110 columns, 7278 nonzeros
+Variable types: 2095 continuous, 15 integer (15 binary)
+
+Root relaxation: objective 9.909002e+08, 2478 iterations, 0.02 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 9.9090e+08    0    9 -8.310e+08 9.9090e+08   219%     -    0s
+     0     0 9.9090e+08    0    9 -8.310e+08 9.9090e+08   219%     -    0s
+H    0     0                    8.624586e+08 9.9090e+08  14.9%     -    0s
+H    0     0                    9.297627e+08 9.9090e+08  6.58%     -    0s
+H    0     0                    9.450528e+08 9.8919e+08  4.67%     -    0s
+     0     0 9.8764e+08    0   10 9.4505e+08 9.8764e+08  4.51%     -    0s
+     0     0 9.7969e+08    0   11 9.4505e+08 9.7969e+08  3.67%     -    0s
+     0     0 9.7454e+08    0   11 9.4505e+08 9.7454e+08  3.12%     -    0s
+     0     0 9.7454e+08    0   11 9.4505e+08 9.7454e+08  3.12%     -    0s
+H    0     0                    9.452315e+08 9.6057e+08  1.62%     -    0s
+H    0     0                    9.459820e+08 9.6057e+08  1.54%     -    0s
+H    0     0                    9.464308e+08 9.6057e+08  1.49%     -    0s
+H    0     0                    9.465374e+08 9.6057e+08  1.48%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0   12 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0    7 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0    7 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0    8 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0    7 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4659e+08    0    5 9.4654e+08 9.4659e+08  0.01%     -    0s
+     0     0 9.4654e+08    0    3 9.4654e+08 9.4654e+08  0.00%     -    0s
+     0     0     cutoff    0      9.4654e+08 9.4654e+08 -0.00%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Implied bound: 17
+  MIR: 8
+  Flow cover: 31
+  Relax-and-lift: 11
+
+Explored 1 nodes (8215 simplex iterations) in 0.24 seconds (0.18 work units)
+Thread count was 32 (of 32 available processors)
+
+Solution count 7: 9.46537e+08 9.46537e+08 9.45982e+08 ... -8.30975e+08
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 9.465374178607e+08, best bound 9.465374178607e+08, gap 0.0000%

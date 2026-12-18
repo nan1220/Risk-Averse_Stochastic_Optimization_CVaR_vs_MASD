@@ -1,0 +1,7 @@
+scope,model,distinct_solutions_not_RN,efficient_CVaR_Z_0.90,efficient_MASD_Z,efficient_CVaR_T_0.90,efficient_CVaR_loss_0.90,efficient_MASD_loss,efficient_max_Z
+lambda <= 1,mean_cvar,2,2,0,2,0,2,2
+lambda <= 1,mean_masd,14,0,14,0,0,0,0
+lambda <= 1,centered_cvar,48,3,4,3,0,9,3
+all lambda,mean_cvar,47,47,21,47,0,47,45
+all lambda,mean_masd,77,11,77,0,0,0,11
+all lambda,centered_cvar,132,18,8,11,0,13,18

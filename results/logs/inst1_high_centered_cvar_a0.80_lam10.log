@@ -1,0 +1,87 @@
+
+Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:30:59 2026
+
+Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst1_high_centered_cvar_a0.80_lam10.log"
+Set parameter OutputFlag to value 1
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 600
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 11.0 (26300.2))
+
+CPU model: AMD Ryzen 9 9955HX 16-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 16 physical cores, 32 logical processors, using up to 32 threads
+
+Non-default parameters:
+TimeLimit  600
+MIPGap  0
+LogToConsole  0
+
+Optimize a model with 642 rows, 2185 columns and 8088 nonzeros (Max)
+Model fingerprint: 0x5562323e
+Model has 2185 linear objective coefficients
+Variable types: 2170 continuous, 15 integer (15 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 3e+04]
+  Objective range  [4e+00, 1e+08]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e+00, 2e+04]
+
+Found heuristic solution: objective -4.03618e+09
+Presolve removed 132 rows and 75 columns
+Presolve time: 0.01s
+Presolved: 510 rows, 2110 columns, 7296 nonzeros
+Variable types: 2095 continuous, 15 integer (15 binary)
+
+Root relaxation: objective 9.754999e+08, 2754 iterations, 0.02 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 9.7550e+08    0   10 -4.036e+09 9.7550e+08   124%     -    0s
+     0     0 9.7550e+08    0   10 -4.036e+09 9.7550e+08   124%     -    0s
+H    0     0                    7.049666e+08 9.7550e+08  38.4%     -    0s
+H    0     0                    8.870102e+08 9.7550e+08  10.0%     -    0s
+H    0     0                    9.165009e+08 9.6832e+08  5.65%     -    0s
+     0     0 9.6210e+08    0   12 9.1650e+08 9.6210e+08  4.98%     -    0s
+     0     0 9.3722e+08    0   13 9.1650e+08 9.3722e+08  2.26%     -    0s
+     0     0 9.3722e+08    0   13 9.1650e+08 9.3722e+08  2.26%     -    0s
+H    0     0                    9.173699e+08 9.3722e+08  2.16%     -    0s
+     0     0 9.3722e+08    0   13 9.1737e+08 9.3722e+08  2.16%     -    0s
+H    0     0                    9.182928e+08 9.3722e+08  2.06%     -    0s
+     0     0 9.3690e+08    0   13 9.1829e+08 9.3690e+08  2.03%     -    0s
+     0     0 9.3690e+08    0   13 9.1829e+08 9.3690e+08  2.03%     -    0s
+H    0     0                    9.188334e+08 9.1934e+08  0.05%     -    0s
+H    0     0                    9.188352e+08 9.1934e+08  0.05%     -    0s
+     0     0 9.1892e+08    0   14 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   14 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   15 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   14 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     0 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+     0     2 9.1892e+08    0   13 9.1884e+08 9.1892e+08  0.01%     -    0s
+
+Cutting planes:
+  Implied bound: 123
+  MIR: 33
+  Flow cover: 144
+  Network: 2
+  Relax-and-lift: 36
+
+Explored 13 nodes (11236 simplex iterations) in 0.49 seconds (0.39 work units)
+Thread count was 32 (of 32 available processors)
+
+Solution count 6: 9.18835e+08 9.18293e+08 9.1737e+08 ... -4.03618e+09
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 9.188352298261e+08, best bound 9.188352298261e+08, gap 0.0000%

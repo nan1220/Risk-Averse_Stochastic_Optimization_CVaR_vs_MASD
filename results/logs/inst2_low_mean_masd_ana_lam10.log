@@ -1,0 +1,68 @@
+
+Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:31:12 2026
+
+Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst2_low_mean_masd_ana_lam10.log"
+Set parameter OutputFlag to value 1
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 600
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 11.0 (26300.2))
+
+CPU model: AMD Ryzen 9 9955HX 16-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 16 physical cores, 32 logical processors, using up to 32 threads
+
+Non-default parameters:
+TimeLimit  600
+MIPGap  0
+LogToConsole  0
+
+Optimize a model with 642 rows, 2184 columns and 24999 nonzeros (Max)
+Model fingerprint: 0xa6376288
+Model has 2184 linear objective coefficients
+Variable types: 2169 continuous, 15 integer (15 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 4e+04]
+  Objective range  [1e-01, 1e+08]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e+00, 2e+04]
+
+Found heuristic solution: objective -3.09750e+07
+Presolve removed 132 rows and 75 columns
+Presolve time: 0.02s
+Presolved: 510 rows, 2109 columns, 22101 nonzeros
+Variable types: 2094 continuous, 15 integer (15 binary)
+
+Root relaxation: objective 1.122955e+09, 1708 iterations, 0.02 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 1.1230e+09    0   10 -3.098e+07 1.1230e+09  3725%     -    0s
+H    0     0                    9.935338e+08 1.1230e+09  13.0%     -    0s
+H    0     0                    1.073824e+09 1.1230e+09  4.58%     -    0s
+     0     0 1.1069e+09    0   10 1.0738e+09 1.1069e+09  3.08%     -    0s
+H    0     0                    1.074012e+09 1.1069e+09  3.06%     -    0s
+     0     0 1.0871e+09    0   11 1.0740e+09 1.0871e+09  1.22%     -    0s
+H    0     0                    1.074124e+09 1.0871e+09  1.21%     -    0s
+H    0     0                    1.074126e+09 1.0871e+09  1.21%     -    0s
+     0     0 1.0763e+09    0   11 1.0741e+09 1.0763e+09  0.20%     -    0s
+     0     0 1.0761e+09    0   11 1.0741e+09 1.0761e+09  0.18%     -    0s
+H    0     0                    1.074853e+09 1.0761e+09  0.11%     -    0s
+     0     0 1.0761e+09    0   11 1.0749e+09 1.0761e+09  0.11%     -    0s
+H    0     0                    1.075370e+09 1.0761e+09  0.07%     -    0s
+H    0     0                    1.075407e+09 1.0761e+09  0.06%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  Implied bound: 100
+  MIR: 34
+  Flow cover: 84
+  Flow path: 22
+  Relax-and-lift: 42
+
+Explored 1 nodes (2383 simplex iterations) in 0.15 seconds (0.14 work units)
+Thread count was 32 (of 32 available processors)
+
+Solution count 6: 1.07541e+09 1.07541e+09 1.07485e+09 ... -3.0975e+07
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.075407439396e+09, best bound 1.075407439396e+09, gap 0.0000%

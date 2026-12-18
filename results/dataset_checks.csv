@@ -1,0 +1,25 @@
+scope,check,passed,detail
+dataset,"exactly the grid settings, each once",True,"750 rows, 750 unique, expected 750"
+dataset,runs per model 15 / 315 / 105 / 315,True,"{'mean_cvar': 315, 'centered_cvar': 315, 'mean_masd': 105, 'risk_neutral': 15}"
+dataset,"6,750 scenario rows, 9 per run, same runs as results.csv",True,6750 rows
+dataset,one detail file and one Gurobi log per run,True,
+dataset,no unsuccessful attempt left without a complete run,True,failed_runs.csv absent; open: []
+settings,seed matches config.yaml,True,
+settings,"(model, lambda, alpha) in the D.2 grid",True,
+settings,scenario probabilities equal scenarios.csv (25) for the run's level,True,
+settings,scenario return/price labels match,True,
+settings,"setup fingerprint = current config, instance files, probabilities and code",True,
+solver,every run status OPTIMAL,True,{'OPTIMAL': 750}
+solver,"MIP gap closed (<= 1e-9, rounding)",True,"max mip_gap 1.1e-11, max abs gap 2.9e-03"
+solver,every per-run check passed,True,7065 checks
+solver,independent residual of (1)-(16) <= 1e-6,True,"max 1.3e-08; Gurobi MaxVio max 9.4e-06, IntVio max 5.3e-13"
+recompute,"rebuilt solutions satisfy (1)-(7), (10)-(16), sold = min(delivered, demand)",True,max violation 1.3e-08
+recompute,design in detail files = design in results.csv,True,0 mismatches
+recompute,scenario economics from detail files = scenario_results.csv,True,max rel diff 9.5e-13
+recompute,all metrics and own penalty from detail files = results.csv,True,max rel diff 6.4e-13
+recompute,objective recomputed from detail files = Gurobi objective,True,max rel diff 5.2e-12
+cross-run,summary metrics = values from scenario_results.csv,True,max rel diff 0.0e+00
+cross-run,"translation: CVaR(F+Z) = F + CVaR(Z), centered and MASD invariant",True,max rel diff 7.0e-16
+cross-run,CVaR_alpha(Z) = max Z  <=>  P(tied worst-cost scenarios) >= 1 - alpha,True,"0 violations in 2250 (run, alpha) pairs"
+cross-run,E[Pi] non-increasing in lambda (105 series),True,105 series
+cross-run,own risk penalty non-increasing in lambda (105 series),True,105 series

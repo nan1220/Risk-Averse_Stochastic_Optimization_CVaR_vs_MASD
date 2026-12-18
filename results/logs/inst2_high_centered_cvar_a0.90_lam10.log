@@ -1,0 +1,92 @@
+
+Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:31:44 2026
+
+Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst2_high_centered_cvar_a0.90_lam10.log"
+Set parameter OutputFlag to value 1
+Set parameter MIPGap to value 0
+Set parameter TimeLimit to value 600
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 11.0 (26300.2))
+
+CPU model: AMD Ryzen 9 9955HX 16-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 16 physical cores, 32 logical processors, using up to 32 threads
+
+Non-default parameters:
+TimeLimit  600
+MIPGap  0
+LogToConsole  0
+
+Optimize a model with 642 rows, 2185 columns and 8088 nonzeros (Max)
+Model fingerprint: 0x7aec6bca
+Model has 2185 linear objective coefficients
+Variable types: 2170 continuous, 15 integer (15 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 4e+04]
+  Objective range  [8e+00, 1e+08]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e+00, 2e+04]
+
+Found heuristic solution: objective -9.03098e+09
+Presolve removed 132 rows and 82 columns
+Presolve time: 0.01s
+Presolved: 510 rows, 2103 columns, 7271 nonzeros
+Found heuristic solution: objective -1.53098e+09
+Variable types: 2088 continuous, 15 integer (15 binary)
+
+Root relaxation: objective 8.775612e+08, 2535 iterations, 0.02 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 8.7756e+08    0    9 -1.531e+09 8.7756e+08   157%     -    0s
+H    0     0                    7.498913e+08 8.7756e+08  17.0%     -    0s
+H    0     0                    7.658327e+08 8.7756e+08  14.6%     -    0s
+H    0     0                    8.179016e+08 8.7756e+08  7.29%     -    0s
+H    0     0                    8.287600e+08 8.7322e+08  5.36%     -    0s
+     0     0 8.7322e+08    0    9 8.2876e+08 8.7322e+08  5.36%     -    0s
+     0     0 8.6277e+08    0   12 8.2876e+08 8.6277e+08  4.10%     -    0s
+     0     0 8.6277e+08    0   10 8.2876e+08 8.6277e+08  4.10%     -    0s
+H    0     0                    8.289044e+08 8.6277e+08  4.09%     -    0s
+H    0     0                    8.301810e+08 8.6277e+08  3.93%     -    0s
+     0     0 8.3153e+08    0   11 8.3018e+08 8.3153e+08  0.16%     -    0s
+H    0     0                    8.302500e+08 8.3153e+08  0.15%     -    0s
+     0     0 8.3152e+08    0   11 8.3025e+08 8.3152e+08  0.15%     -    0s
+     0     0 8.3057e+08    0   11 8.3025e+08 8.3057e+08  0.04%     -    0s
+H    0     0                    8.302589e+08 8.3057e+08  0.04%     -    0s
+     0     0 8.3034e+08    0   11 8.3026e+08 8.3034e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   11 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   11 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   11 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   12 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   12 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   13 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   14 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   14 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   14 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     0 8.3031e+08    0   14 8.3026e+08 8.3031e+08  0.01%     -    0s
+     0     2 8.3031e+08    0   14 8.3026e+08 8.3031e+08  0.01%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  Implied bound: 94
+  MIR: 35
+  Flow cover: 86
+  Relax-and-lift: 30
+
+Explored 19 nodes (7667 simplex iterations) in 0.33 seconds (0.25 work units)
+Thread count was 32 (of 32 available processors)
+
+Solution count 9: 8.30259e+08 8.30259e+08 8.30181e+08 ... -9.03098e+09
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 8.302588643672e+08, best bound 8.302588643672e+08, gap 0.0000%

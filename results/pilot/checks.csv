@@ -1,0 +1,21 @@
+scope,check,passed,detail
+pilot,"exactly the 50 grid settings, each once",True,"50 rows, 50 unique"
+pilot,one setup fingerprint for all runs,True,fa2723d93eeb3930
+pilot,every run OPTIMAL,True,{'OPTIMAL': 50}
+pilot,every per-run check passed,True,471 checks in 50 runs; failed: 
+pilot,"9 scenario rows per run, probabilities sum to 1",True,
+pilot,detail file and Gurobi log for every run,True,
+instance_1/baseline/centered_cvar/alpha=0.8,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/centered_cvar/alpha=0.8,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/centered_cvar/alpha=0.9,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/centered_cvar/alpha=0.9,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/centered_cvar/alpha=0.95,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/centered_cvar/alpha=0.95,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.8,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.8,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.9,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.9,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.95,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_cvar/alpha=0.95,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_masd,E[Pi] non-increasing in lambda,True,max excess over tolerance 0.0e+00
+instance_1/baseline/mean_masd,own risk penalty non-increasing in lambda,True,max excess over tolerance 0.0e+00

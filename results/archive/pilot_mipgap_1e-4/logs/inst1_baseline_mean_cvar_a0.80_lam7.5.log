@@ -1,0 +1,56 @@
+
+Gurobi 14.0.0 (win64) logging started Fri Dec 18 15:08:42 2026
+
+Set parameter LogFile to value "C:\Users\TUF-A16-R9-9955HX\OneDrive - TUM\5th semester\Seminar - Optimization and Data Science in Operations Management\Risk-Averse_Stochastic_Optimization_CVaR_vs_MASD\results\logs\inst1_baseline_mean_cvar_a0.80_lam7.5.log"
+Set parameter OutputFlag to value 1
+Set parameter MIPGap to value 0.0001
+Set parameter TimeLimit to value 600
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (win64 - Windows 11.0 (26300.2))
+
+CPU model: AMD Ryzen 9 9955HX 16-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 16 physical cores, 32 logical processors, using up to 32 threads
+
+Non-default parameters:
+TimeLimit  600
+LogToConsole  0
+
+Optimize a model with 642 rows, 2185 columns and 8088 nonzeros (Max)
+Model fingerprint: 0x5e169f8b
+Model has 2185 linear objective coefficients
+Variable types: 2170 continuous, 15 integer (15 binary)
+Coefficient statistics:
+  Matrix range     [1e-01, 3e+04]
+  Objective range  [7e-01, 1e+09]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e+00, 2e+04]
+Warning: Model contains large objective coefficients
+         Consider reformulating model or setting NumericFocus parameter
+         to avoid numerical issues.
+
+Found heuristic solution: objective -3.30754e+09
+Presolve removed 180 rows and 307 columns
+Presolve time: 0.01s
+Presolved: 462 rows, 1878 columns, 6554 nonzeros
+Found heuristic solution: objective -2.70754e+09
+Variable types: 1863 continuous, 15 integer (15 binary)
+
+Root relaxation: objective 3.022758e+07, 997 iterations, 0.01 seconds (0.01 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 3.0228e+07    0    6 -2.708e+09 3.0228e+07   101%     -    0s
+H    0     0                    -2.26253e+09 3.0228e+07   101%     -    0s
+H    0     0                    -3.11303e+08 3.0228e+07   110%     -    0s
+H    0     0                    -3.07536e+08 3.0228e+07   110%     -    0s
+     0     0 3.0228e+07    0    6 -3.075e+08 3.0228e+07   110%     -    0s
+
+Explored 1 nodes (997 simplex iterations) in 0.03 seconds (0.02 work units)
+Thread count was 32 (of 32 available processors)
+
+Solution count 5: -3.07536e+08 -3.07536e+08 -3.11303e+08 ... -3.30754e+09
+No other solutions better than -3.07536e+08
+
+Optimal solution found (tolerance 1.00e-04)
+Warning: max constraint violation (5.8115e-06) exceeds tolerance
+Best objective -3.075359887807e+08, best bound -3.075359887807e+08, gap -0.0000%

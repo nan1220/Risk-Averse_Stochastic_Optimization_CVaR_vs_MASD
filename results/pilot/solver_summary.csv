@@ -1,0 +1,19 @@
+,value
+runs,50
+status,{'OPTIMAL': 50}
+runtime_total_s,8.410999774932861
+runtime_mean_s,0.16821999549865724
+runtime_max_s,0.48399996757507324
+time_limit_s,600
+mip_gap_setting,0.0
+mip_gap_max,7.411122189883497e-12
+abs_gap_max,0.002949535846710205
+runs_with_gap_above_1e-9,0
+nodes_max,23.0
+max_mem_gb_max,0.050949480000000005
+gurobi_version,14.0.0
+num_vars,2185
+num_bin_vars,15
+num_constrs_max,642
+full_grid_runs,750
+projected_full_grid_solver_time_s,126.16499662399293

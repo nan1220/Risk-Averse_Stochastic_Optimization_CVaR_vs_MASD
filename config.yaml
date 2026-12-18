@@ -1,6 +1,7 @@
 # Experiment configuration. Every value follows docs/formulation.md v1.0;
 # comments give the section or decision it comes from.
-# Solver settings are provisional until frozen after the pilot (roadmap Phase 3).
+# FROZEN after the pilot (18 Dec 2026): MIPGap 1e-4 -> 0, approved by the user; all other
+# settings unchanged. The MIPGap = 1e-4 pilot is archived in results/archive/pilot_mipgap_1e-4/.
 
 instances:
   seeds: [101, 202, 303, 404, 505]   # instance 1..5, one fixed seed each
@@ -77,8 +78,8 @@ experiment:                           # D.2
   lambdas: [0, 0.5, 1, 2, 3, 5, 7.5, 10]   # lambda = 0 is run only for risk_neutral
   alphas: [0.80, 0.90, 0.95]               # CVaR models only
 
-solver:                               # gurobipy parameters (roadmap Phase 2)
-  MIPGap: 1.0e-4                      # written 1.0e-4 so that PyYAML reads a float
+solver:                               # gurobipy parameters (roadmap Phase 2), frozen after the pilot
+  MIPGap: 0.0                         # prove optimality; the pilot showed 1e-4 can hide effects (0.88M)
   TimeLimit: 600                      # seconds
 
 paths:
