@@ -1,0 +1,4 @@
+# Check out the generated instance files with CRLF line endings on every platform.
+# run.py hashes these files byte for byte (instance_sha256 in the setup fingerprint), and the
+# stored fingerprints in results/results.csv were computed from CRLF files.
+data/instance_*.json text eol=crlf
