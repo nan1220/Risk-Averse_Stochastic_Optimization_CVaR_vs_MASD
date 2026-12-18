@@ -100,6 +100,29 @@ def centered_cvar(v, p, alpha):
 
 
 # ---------------------------------------------------------------------------
+# Objectives (26)-(29), recomputed independently
+# ---------------------------------------------------------------------------
+
+def risk_penalty(econ, p, model, alpha=None):
+    """The model's own risk penalty (the term multiplied by lambda)."""
+    Z, F = econ["Z"], econ["F"]
+    if model == "risk_neutral":
+        return 0.0
+    if model == "mean_cvar":
+        return F + cvar(Z, p, alpha)              # (27): CVaR of total cost F + Z
+    if model == "mean_masd":
+        return masd(Z, p)                         # (28)
+    if model == "centered_cvar":
+        return centered_cvar(Z, p, alpha)         # (29)
+    raise ValueError(f"unknown model {model}")
+
+
+def objective_value(econ, p, model, lam=0.0, alpha=None):
+    """E[Pi] - lambda * penalty, i.e. the value of (26)-(29) for this solution."""
+    return expectation(econ["Pi"], p) - lam * risk_penalty(econ, p, model, alpha)
+
+
+# ---------------------------------------------------------------------------
 # All evaluation metrics of D.5, eqs. (33)-(36)
 # ---------------------------------------------------------------------------
 

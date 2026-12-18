@@ -1,8 +1,9 @@
 """Extensive-form model in gurobipy, following docs/formulation.md v1.0.
 
 build_network_model() creates the variables and the shared constraints (1)-(16) and the
-expressions (17)-(21) used by all four models. Each objective is set by its own function;
-only the risk-neutral objective (26) is implemented so far.
+expressions (17)-(21) used by all four models. Each objective is set by its own function:
+set_risk_neutral (26), set_mean_cvar (27), set_mean_masd (28), set_centered_cvar (29).
+build_model() returns a fresh model with one objective; use it for every solve.
 
 Index order of the variables (0-based):
     y[t][j]            t in "A", "M", "R"                      (C.3)
@@ -130,10 +131,77 @@ def build_network_model(inst, p, name="network"):
             "R": R, "F": F, "Z": Z, "Z_parts": Z_parts, "ER": ER, "EZ": EZ, "inst": inst}
 
 
+MODELS = ("risk_neutral", "mean_cvar", "mean_masd", "centered_cvar")
+
+
+def _start_objective(md, name, lam, alpha):
+    """Each model object gets exactly one objective: a second call would leave old risk
+    variables and constraints in place, so it is refused. Use build_model() for every solve."""
+    if "objective" in md:
+        raise RuntimeError(f"objective already set ({md['objective']}); build a fresh model")
+    md.update({"objective": name, "lam": float(lam), "alpha": alpha})
+
+
+def _add_cvar_terms(md, alpha):
+    """eta free, phi_s >= 0, phi_s >= Z_s - eta (27a). Returns eta + 1/(1-alpha) sum_s p_s phi_s,
+    which equals CVaR_alpha(Z) at the optimum whenever lambda > 0 (D.3 item 5)."""
+    m, p, S = md["model"], md["p"], range(len(md["p"]))
+    eta = m.addVar(lb=-GRB.INFINITY, ub=GRB.INFINITY, name="eta")     # free threshold (C.3)
+    phi = m.addVars(len(S), lb=0.0, name="phi")
+    m.addConstrs((phi[s] >= md["Z"][s] - eta for s in S), name="c27a_cvar")
+    md["eta"], md["phi"] = eta, phi
+    return eta + (1.0 / (1.0 - alpha)) * gp.quicksum(p[s] * phi[s] for s in S)
+
+
 def set_risk_neutral(md):
     """(26) M0: max E[Pi] = sum_s p_s (R_s - Z_s) - F."""
+    _start_objective(md, "risk_neutral", 0.0, None)
+    md["penalty"] = None
     md["model"].setObjective(md["ER"] - md["F"] - md["EZ"], GRB.MAXIMIZE)
-    md["objective"] = "risk_neutral"
+
+
+def set_mean_cvar(md, lam, alpha):
+    """(27) M1: max E[Pi] - lambda * [F + eta + 1/(1-alpha) sum_s p_s phi_s], with (27a).
+    The penalty contains F: it is the CVaR of total cost F + Z (D.4)."""
+    _start_objective(md, "mean_cvar", lam, alpha)
+    md["penalty"] = md["F"] + _add_cvar_terms(md, alpha)
+    md["model"].setObjective(md["ER"] - md["F"] - md["EZ"] - lam * md["penalty"], GRB.MAXIMIZE)
+
+
+def set_mean_masd(md, lam):
+    """(28) M2: max E[Pi] - lambda * sum_s p_s delta_s, delta_s >= Z_s - sum_t p_t Z_t, delta_s >= 0 (28a).
+    No F in the penalty (MASD is translation invariant, D.3 item 1)."""
+    _start_objective(md, "mean_masd", lam, None)
+    m, p, S = md["model"], md["p"], range(len(md["p"]))
+    delta = m.addVars(len(S), lb=0.0, name="delta")
+    m.addConstrs((delta[s] >= md["Z"][s] - md["EZ"] for s in S), name="c28a_masd")
+    md["delta"] = delta
+    md["penalty"] = gp.quicksum(p[s] * delta[s] for s in S)
+    m.setObjective(md["ER"] - md["F"] - md["EZ"] - lam * md["penalty"], GRB.MAXIMIZE)
+
+
+def set_centered_cvar(md, lam, alpha):
+    """(29) M3: max E[Pi] - lambda * [eta + 1/(1-alpha) sum_s p_s phi_s - sum_s p_s Z_s], with (29a) = (27a).
+    No F in the penalty."""
+    _start_objective(md, "centered_cvar", lam, alpha)
+    md["penalty"] = _add_cvar_terms(md, alpha) - md["EZ"]
+    md["model"].setObjective(md["ER"] - md["F"] - md["EZ"] - lam * md["penalty"], GRB.MAXIMIZE)
+
+
+def build_model(inst, p, model_name, lam=0.0, alpha=None, name=None):
+    """Fresh gurobipy model with the shared network (1)-(21) and one of the objectives (26)-(29)."""
+    md = build_network_model(inst, p, name=name or model_name)
+    if model_name == "risk_neutral":
+        set_risk_neutral(md)
+    elif model_name == "mean_cvar":
+        set_mean_cvar(md, lam, alpha)
+    elif model_name == "mean_masd":
+        set_mean_masd(md, lam)
+    elif model_name == "centered_cvar":
+        set_centered_cvar(md, lam, alpha)
+    else:
+        raise ValueError(f"unknown model {model_name}")
+    return md
 
 
 def solve(md, solver_cfg, output=False):
@@ -143,17 +211,28 @@ def solve(md, solver_cfg, output=False):
     for key, value in solver_cfg.items():
         m.setParam(key, value)
     m.optimize()
+    has_solution = m.SolCount > 0          # False e.g. if the time limit hits before any incumbent
+
+    def attr(name):
+        try:
+            return getattr(m, name)
+        except (gp.GurobiError, AttributeError):
+            return float("nan")
+
     return {"status": STATUS_NAMES.get(m.Status, str(m.Status)),
+            "has_solution": has_solution,
             "runtime": m.Runtime,
-            "objective": m.ObjVal if m.SolCount > 0 else float("nan"),
-            "best_bound": m.ObjBound,
-            "mip_gap": m.MIPGap if m.SolCount > 0 else float("nan"),
+            "objective": m.ObjVal if has_solution else float("nan"),
+            "best_bound": attr("ObjBound"),
+            "mip_gap": m.MIPGap if has_solution else float("nan"),
             "gurobi_version": ".".join(map(str, gp.gurobi.version())),
             "num_vars": m.NumVars, "num_bin_vars": m.NumBinVars, "num_constrs": m.NumConstrs}
 
 
 def extract_solution(md):
-    """Variable values as numpy arrays with the index order given in the module docstring."""
+    """Variable values as numpy arrays with the index order given in the module docstring.
+    Call only if solve() reported has_solution. Risk auxiliaries (eta, phi, delta) are
+    included when the model has them; they are used for checks only, never for metrics."""
     def to_array(tdict, shape):
         arr = np.zeros(shape)
         for idx, var in tdict.items():
@@ -163,10 +242,18 @@ def extract_solution(md):
     inst = md["inst"]
     n = {t: inst["sizes"][SIZE_KEY[t]] for t in NODE_TYPES}
     nu, ns = inst["sizes"]["products"], len(md["p"])
-    return {
+    sol = {
         "y": {t: to_array(md["y"][t], (n[t],)) for t in md["y"]},
         "x": {at: to_array(md["x"][at], (n[at[0]], n[at[1]], nu, ns)) for at in ARC_TYPES},
         "w": to_array(md["w"], (n["K"], nu, ns)),
         "sh": to_array(md["sh"], (n["K"], nu, ns)),
         "ex": to_array(md["ex"], (n["K"], nu, ns)),
     }
+    if "eta" in md:
+        sol["eta"] = md["eta"].X
+        sol["phi"] = to_array(md["phi"], (ns,))
+    if "delta" in md:
+        sol["delta"] = to_array(md["delta"], (ns,))
+    if md.get("penalty") is not None:
+        sol["penalty_from_model"] = md["penalty"].getValue()
+    return sol
