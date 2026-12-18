@@ -112,10 +112,11 @@ python src/analysis.py                         # tables -> results/analysis/, fi
 python src/pilot_analysis.py --skip-resolve    # pilot tables -> results/pilot/, figures/pilot/
 ```
 
-These commands only read the committed dataset and rewrite derived files. In fresh clones
-with either line-ending setting of Git they pass all 24 checks and reproduce the committed
-tables and figures: figures byte for byte, CSV files with identical content (their line
-endings follow the operating system). Each command takes about 2–11 s.
+These commands only read the committed dataset and rewrite derived files. In fresh Git
+checkouts with either line-ending setting (`core.autocrlf` true and false, both tested on
+Windows) they pass all 24 checks and reproduce the committed tables and figures: figures byte
+for byte, CSV files with identical content. The scripts have not been run on Linux or macOS
+machines. Each command takes about 2–11 s.
 
 `validate_results.py` checks the following and exits with code 1 if any check fails:
 
@@ -155,9 +156,10 @@ outputs, use a **separate checkout** and a separate results directory:
    ```
 4. Optionally regenerate the instances first with `python src/data.py` (writes `data/`). The
    generator uses the fixed seeds in `config.yaml` and reproduces the committed files exactly
-   on Windows. On Linux and macOS it writes the same content with LF line endings, which
-   changes `instance_sha256`; that is harmless for a run from scratch, but the committed
-   results then no longer validate in that checkout.
+   on Windows. On Linux and macOS, Python is expected to write the same content with LF line
+   endings (not tested there), which would change `instance_sha256`; that is harmless for a
+   run from scratch, but the committed results would then no longer validate in that
+   checkout.
 
 **What to expect.** All runs should end with status OPTIMAL, with objective values and best
 bounds equal to the committed ones within solver tolerances. Where alternative optima exist,
@@ -229,8 +231,9 @@ Gurobi's own residuals, and `max_violation` is the independent residual.
 - Solver time 126 s in total, median 0.09 s, maximum 0.85 s per run.
 - Maximum independent constraint residual 1.3e-8.
 - **Numerical warnings.** In 33 of the 84 mean–CVaR shutdown runs (λ = 7.5 and 10), Gurobi
-  logs "max constraint violation exceeds tolerance" (at most 9.4e-6). The cause is the large
-  objective coefficients λ·F, up to about 1.5e9. The independent residual of the CVaR
+  logs "max constraint violation exceeds tolerance" (at most 9.4e-6). The likely cause is the
+  large objective coefficients λ·F, up to about 1.5e9; the precise mechanism has not been
+  established. The independent residual of the CVaR
   constraint (27a) is at most 6.9e-5 in absolute terms (2e-12 relative to Z) over all 84
   shutdown runs, and an analytical calculation of all 84 shutdown solutions confirms the
   objectives and best bounds. This is a tolerance message, not a loss of optimality; see
@@ -283,13 +286,20 @@ mean–MASD and centered CVaR, which is exploratory. Structural findings are in
 - *Same solution* means the same facility design and scenario economics
   (`same_design_and_scenario_economics`: equal $Z_s$ and revenue in every scenario).
   Individual flows may still differ; `identical_flows` marks pairs whose flows also agree.
-- *Avoidable profit loss* (padding measure 2) is the profit recoverable by re-optimising flows
-  with the design fixed. *Total reduction in expected profit* (`E_profit_reduction_vs_RN`) is
-  the drop below the risk-neutral E[Π] and also contains design changes and risk trade-offs.
-  The two are reported separately.
-- `extra_collection_centre_open` marks runs that open more collection centres than the
-  risk-neutral design. These openings are associated with padding; their individual necessity
-  was not tested by counterfactual removal.
+- *Padding measures* re-solve each scenario's second stage as an LP with the run's collection
+  and manufacturing decisions fixed and all redistributors closed. Measure 1 (*avoidable
+  operating cost*) minimises $Z_s$ while keeping total scenario revenue at least as high as in
+  the run; measure 2 (*avoidable profit loss*) maximises $R_s - Z_s$ while keeping
+  second-market sales revenue at least as high as in the run. Both revenue conditions are lower
+  bounds, not equalities (`_recourse_lp` in `src/validate_risk_averse.py`).
+- *Avoidable profit loss* is not the same as the *total reduction in expected profit*
+  (`E_profit_reduction_vs_RN`), which is the drop below the risk-neutral E[Π] and also contains
+  design changes and risk trade-offs. The two are reported separately and need not coincide.
+- `extra_collection_centre_open` marks runs that open at least one collection-centre location
+  that is closed in the risk-neutral design. It does not necessarily mean more centres in
+  total: in 31 runs a location is swapped and the total is unchanged (e.g. centered CVaR at
+  λ = 1 in 24 of 45 runs). These openings are associated with padding; their individual
+  necessity was not tested by counterfactual removal.
 
 ## Data generation details
 

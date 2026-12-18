@@ -17,26 +17,41 @@ Model labels: M0 risk-neutral (26), M1 mean–CVaR (27), M2 mean–MASD (28), M3
 
 ## Classification used throughout
 
-Both padding measures re-solve the second stage with A and M fixed and R closed.
+Both padding measures re-solve the second stage of each scenario as an LP, with the run's
+collection and manufacturing decisions (A, M) fixed and all redistributors (R) closed
+(`_recourse_lp` and `padding_check` in `src/validate_risk_averse.py`):
 
-- **Pure padding.** Operating cost is avoidable at unchanged revenue (measure 1), or a
-  redistributor is open. Cost is spent for nothing.
-- **Over-collection.** Profit is avoidable at unchanged sales, with collected units held as
-  excess (measure 2).
+- *Measure 1* minimises $Z_s$ subject to a total scenario revenue $R_s$ at least as high as in
+  the run (a lower bound, not an equality). The difference is the avoidable operating cost.
+- *Measure 2* maximises $R_s - Z_s$ subject to second-market sales revenue at least as high as
+  in the run (again a lower bound; units sold and recycling revenue are free). The difference
+  is the avoidable profit loss.
+
+Classification:
+
+- **Pure padding.** Measure 1 finds avoidable operating cost, or a redistributor is open. Cost
+  is spent for nothing.
+- **Over-collection.** Measure 2 finds avoidable profit loss, with collected units held as
+  excess.
 - **Risk trade-off.** Fewer units are sold than in the risk-neutral solution, with no excess.
   This is forgone sales in exchange for lower tail cost, not waste. Measure 2 reports it too,
-  because it holds sales fixed, so measure 2 alone does not identify waste.
+  because its sales-revenue constraint is only a lower bound and the LP may sell more than
+  the run does, so measure 2 alone does not identify waste.
 
 **Two different profit measures.** The *avoidable profit loss* (measure 2) is the profit that
-the recourse LP recovers with the run's own A and M fixed. The *total reduction in expected
+the recourse LP recovers with the run's own A and M fixed, R closed and at least the run's
+sales revenue. The *total reduction in expected
 profit* (`E_profit_reduction_vs_RN`) is the drop of E[Π] below the risk-neutral E[Π] of the
 same environment. It also contains design changes and risk trade-offs, so it is at least as
 large and the two are not interchangeable. `table_padding.csv` reports both.
 
-**Extra collection centres.** A run "opens an extra collection centre" when it opens more
-collection centres than the risk-neutral design. These openings occur together with padding,
-but no counterfactual removal test was run, so the necessity of any individual centre for the
-padding (or for the risk reduction) has not been established.
+**Collection-centre indicator.** `extra_collection_centre_open` is true when a run opens at
+least one collection-centre location that is closed in the risk-neutral design of the same
+environment. It does not necessarily mean that more collection centres are open in total: in
+31 runs a new location replaces a risk-neutral one, so the total stays the same (24 of them
+are M3 at λ = 1). These openings occur together with padding, but no counterfactual removal
+test was run, so the necessity of any individual location for the padding (or for the risk
+reduction) has not been established.
 
 **Terminology.** "Same solution" in the tables means the same facility design and the same
 scenario economics ($Z_s$ and revenue in every scenario, `same_design_and_scenario_economics`).
@@ -75,7 +90,9 @@ padding device: units are routed the long way in low-cost scenarios to narrow th
 - With a non-monotone criterion it opens frequently:
   - M2: 2, 10, 14, 14 and 15 of 15 environments at λ = 2, 3, 5, 7.5 and 10;
   - M3: 44 of 45 runs (environments × α) at λ = 2, and all 45 from λ = 3.
-- The same runs usually also open extra collection centres. These openings are associated with
+- The same runs usually also open a collection-centre location that is closed in the
+  risk-neutral design: M2 in 60 of 75 runs at λ > 1 (54 of them with more centres open in
+  total), M3 in 225 of 225 (224 with more in total). These openings are associated with
   padding; their individual necessity was not tested (see the classification section).
 
 Every redistributor opening in the dataset is therefore padding at λ > 1. On instance 1 the
@@ -89,16 +106,24 @@ environment):
 | Model, λ | Pure padding | Over-collection | Size | Total E[Π] reduction vs M0 |
 |---|---|---|---|---|
 | M0; M1 at every λ | never | never | M1 changes are risk trade-offs (fewer sales): 2, 30, 42 and 45 of 45 runs at λ = 1, 2, 3, ≥ 5; measure 2 ≤ 4.9 % | ≤ 4.9 % at λ ≤ 5; 103.4 % at shutdown |
-| M2, λ = 0.5 | never | never | same design and scenario economics as M0 in all 15 environments | 0 |
+| M2, λ = 0.5 | never | never | same design as M0 in 15 of 15 environments; same scenario economics in 12 of 15 (instance 3 differs in operational decisions) | ≤ 0.0004 % |
 | M2, λ = 1 | never | 10 of 15 | excess ≤ 231 units, avoidable profit loss ≤ 0.12 % | ≤ 0.12 % |
 | M2, λ ≥ 2 | 15 of 15 | 15 of 15 | avoidable cost ≤ 3.6M, avoidable loss ≤ 0.57 %, excess ≤ 294 units | ≤ 0.85 % |
-| M3, λ = 0.5 | never | never | same design and scenario economics as M0 in all 45 runs | 0 |
+| M3, λ = 0.5 | never | never | same design as M0 in 45 of 45 runs; same scenario economics in 36 of 45 (instance 3, all levels and α, differs in operational decisions) | ≤ 0.002 % |
 | M3, λ = 1 | 45 of 45 | 45 of 45 | avoidable cost 0.004M–1.3M, avoidable loss 0.02–0.69 %, excess 6–1,252 units | ≤ 0.69 % |
 | M3, λ ≥ 2 | 45 of 45 | 45 of 45 | avoidable cost ≤ 8.4M, avoidable loss ≤ 5.1 %, excess ≤ 1,252 units | ≤ 5.5 % |
 
 The last column is the total reduction in expected profit, not the avoidable part (see the
-classification section). The maxima of the two measures coincide for M2 and M3 at λ = 1,
-where the design is unchanged; at λ ≥ 2 the total reduction is larger.
+classification section). For M2 at λ = 1 the design is unchanged and the maxima of the two
+measures coincide (0.12 %), although the measures differ in 7 of the 15 runs (by up to
+0.034 percentage points). For M3 at λ = 1
+they differ: the avoidable loss is at most 0.689 % and the total reduction at most 0.694 %,
+and the collection-centre locations change in 24 of 45 runs. At λ ≥ 2 the total reduction is
+larger for both models.
+
+At λ = 0.5 neither model pads, over-collects or sells less than M0. The differences on
+instance 3 are operational decisions with slightly lower E[Π] and a lower risk penalty (MASD,
+or CVaR − E) than M0, i.e. a small risk–return trade-off.
 
 **Why over-collection appears at λ = 1.** The risk penalties are computed on operating cost
 $Z$, not on profit. A collected unit earns recycling revenue and adds cost. A slightly
@@ -115,8 +140,9 @@ $\mathrm{CVaR}_\alpha(Z)$ unchanged. Therefore:
   Part of the padding measured at λ = 1 may therefore be one of several alternative optima
   that the solver happened to return, rather than something the criterion strictly prefers.
 
-M3 also opens extra collection centres at λ = 1 in instances 3–5 (24 runs). It is the only
-model whose design changes at λ ≤ 1.
+At λ = 1, M3 also opens a collection-centre location that is closed in the risk-neutral
+design in 24 of 45 runs (instances 3–5). In all 24 it closes another location instead, so the
+number of open centres is unchanged. It is the only model whose design changes at λ ≤ 1.
 
 **Effect on the common metrics.**
 
@@ -160,9 +186,11 @@ They are never dropped silently.
 
 **Validation instances.** The small instance shuts down from λ = 1, and the fixture from λ = 2.
 
-**Numerical note.** In 33 of the 84 shutdown runs, λ·F produces objective coefficients up to
-about 1.5e9. Gurobi then warns "max constraint violation exceeds tolerance". The residual is in the
-CVaR constraint (27a): at most 6.9e-5 in absolute terms, 2e-12 relative to Z. Independent
+**Numerical note.** In 33 of the 84 shutdown runs, Gurobi warns "max constraint violation
+exceeds tolerance" (at most 9.4e-6). The likely cause is the large objective coefficients:
+λ·F reaches about 1.5e9 in these runs; the precise mechanism has not been established. The
+independent residual of the CVaR constraint (27a) is at most 6.9e-5 in absolute terms over all
+84 shutdown runs, 2e-12 relative to Z. Independent
 recomputation confirms the objective, the penalty and constraints (1)–(16) within 1e-12.
 In addition, an independent analytical calculation for all 84 shutdown solutions (nothing
 open, so all demand is shortage and $Z_s$ is known in closed form) reproduces the reported
@@ -177,8 +205,8 @@ loss of optimality. It is kept here as a disclosure.
 - The main instances all have D.3 item 7 bounds of at least 22.7, so the whole λ grid is exact.
 - **What the designs look like.** Each risk-neutral design opens 2 collection centres and
   1 manufacturer. The manufacturer changes only on instance 5, for M2 and M3 at λ ≥ 5 (16 runs).
-  Facility decisions are therefore insensitive to risk aversion at λ ≤ 1, apart from M3's
-  extra collection centres. This relates to the fixed-cost calibration (formulation F.2 item 3).
+  Facility decisions are therefore insensitive to risk aversion at λ ≤ 1, apart from M3 at
+  λ = 1, which swaps a collection-centre location in 24 of 45 runs (same number open). This relates to the fixed-cost calibration (formulation F.2 item 3).
 
 ## L5. CVaR at α = 0.90 and 0.95 usually equals the worst-case cost
 
