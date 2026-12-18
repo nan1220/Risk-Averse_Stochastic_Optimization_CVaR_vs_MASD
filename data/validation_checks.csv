@@ -1,0 +1,71 @@
+instance,check,passed,detail
+all,"P1 probabilities low: non-negative, sum 1, product of marginals",True,sum=1.000000000000000
+all,"P1 probabilities baseline: non-negative, sum 1, product of marginals",True,sum=1.000000000000000
+all,"P1 probabilities high: non-negative, sum 1, product of marginals",True,sum=1.000000000000000
+all,P2 baseline equals anchor Table 2 joint probabilities,True,0.05 0.15 0.05 0.12 0.36 0.12 0.03 0.09 0.03
+instance_1,R1 drawn parameters within configured ranges,True,
+instance_1,R2 hi/mid/lo values within anchor bands,True,"returns [718, 5902], prices [104542, 159838]"
+instance_1,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_1,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_1,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_1,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[5, 5, 5]"
+instance_1,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 9.09e-13
+instance_1,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_1,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 22.82 > lambda_max 10
+instance_1,X1 regeneration with the same seed is identical,True,
+instance_1,X2 JSON round trip is exact,True,instance_1.json
+instance_2,R1 drawn parameters within configured ranges,True,
+instance_2,R2 hi/mid/lo values within anchor bands,True,"returns [530, 5688], prices [108853, 155104]"
+instance_2,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_2,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_2,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_2,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[5, 5, 5]"
+instance_2,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 1.46e-11
+instance_2,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_2,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 22.70 > lambda_max 10
+instance_2,X1 regeneration with the same seed is identical,True,
+instance_2,X2 JSON round trip is exact,True,instance_2.json
+instance_3,R1 drawn parameters within configured ranges,True,
+instance_3,R2 hi/mid/lo values within anchor bands,True,"returns [475, 4903], prices [101965, 158516]"
+instance_3,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_3,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_3,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_3,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[5, 5, 5]"
+instance_3,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 1.46e-11
+instance_3,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_3,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 23.10 > lambda_max 10
+instance_3,X1 regeneration with the same seed is identical,True,
+instance_3,X2 JSON round trip is exact,True,instance_3.json
+instance_4,R1 drawn parameters within configured ranges,True,
+instance_4,R2 hi/mid/lo values within anchor bands,True,"returns [1200, 5936], prices [103146, 158166]"
+instance_4,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_4,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_4,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_4,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[5, 5, 5]"
+instance_4,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 1.46e-11
+instance_4,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_4,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 22.69 > lambda_max 10
+instance_4,X1 regeneration with the same seed is identical,True,
+instance_4,X2 JSON round trip is exact,True,instance_4.json
+instance_5,R1 drawn parameters within configured ranges,True,
+instance_5,R2 hi/mid/lo values within anchor bands,True,"returns [713, 5863], prices [100198, 159634]"
+instance_5,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_5,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_5,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_5,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[5, 5, 5]"
+instance_5,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 2.91e-11
+instance_5,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_5,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 24.95 > lambda_max 10
+instance_5,X1 regeneration with the same seed is identical,True,
+instance_5,X2 JSON round trip is exact,True,instance_5.json
+instance_small,R1 drawn parameters within configured ranges,True,
+instance_small,R2 hi/mid/lo values within anchor bands,True,"returns [965, 4965], prices [105777, 145777]"
+instance_small,"R3 Pur, Pri^L tied to mean price; scenario values follow (g(s), h(s))",True,
+instance_small,"R4 distances Euclidean, within [0, 100*sqrt(2)] km",True,
+instance_small,R5 quality shares sum to 1,True,sum=0.9999999999999999
+instance_small,R6 site limits (15) >= number of candidates (redundant),True,"limits=[5.0, 5.0, 5.0], candidates=[1, 1, 1]"
+instance_small,"M1 E[returns] and E[price] identical across levels (= mid + 200, = mid)",True,max abs difference 4.55e-13
+instance_small,D1 SD of returns and prices strictly increasing low < baseline < high,True,returns SD 1077 / 1249 / 1536; prices SD 10954 / 12649 / 15492
+instance_small,C1 D.3 item 7: max lambda < 1 + min Pri / max(c^sh + c^ex),True,bound 85.56 > lambda_max 10
+instance_small,X1 regeneration with the same seed is identical,True,
+instance_small,X2 JSON round trip is exact,True,instance_small.json

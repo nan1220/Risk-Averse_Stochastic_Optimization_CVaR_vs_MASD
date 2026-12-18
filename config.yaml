@@ -1,0 +1,87 @@
+# Experiment configuration. Every value follows docs/formulation.md v1.0;
+# comments give the section or decision it comes from.
+# Solver settings are provisional until frozen after the pilot (roadmap Phase 3).
+
+instances:
+  seeds: [101, 202, 303, 404, 505]   # instance 1..5, one fixed seed each
+  main_instance: 1                    # chosen before any results (D.2, Q7)
+  sizes:                              # C.1
+    first_customers: 5                # |C| (Q3)
+    collection_centres: 5             # |A|
+    manufacturers: 5                  # |M|
+    redistributors: 5                 # |R|
+    recycling_centres: 5              # |L|
+    disposal_centres: 5               # |P|
+    second_customers: 5               # |K|
+    products: 1                       # |U| (Q3)
+
+validation_instance:                  # small network for hand calculations (roadmap Phase 3)
+  seed: 999
+  sizes:
+    first_customers: 1
+    collection_centres: 1
+    manufacturers: 1
+    redistributors: 1
+    recycling_centres: 1
+    disposal_centres: 1
+    second_customers: 1
+    products: 1
+
+data:                                 # C.2; all draws continuous uniform [low, high]
+  coordinate_range: [0, 100]          # km, square 100 x 100 (Q2)
+  returns_mid: [2001, 4000]           # Ret^mid, anchor mid band (Q8)
+  returns_shift: 2000                 # Ret^hi/lo = Ret^mid +/- shift (Q8)
+  price_mid: [120001, 140000]         # Pri^mid, anchor mid band (Q8)
+  price_shift: 20000                  # Pri^hi/lo = Pri^mid +/- shift (Q8)
+  purchase_rate: 0.05                 # Pur = 0.05 * mean price (Table 1, D13)
+  recycling_price_rate: 0.10          # Pri^L = 0.10 * mean price (Table 1, D13)
+  demand: [1400, 2800]                # Dem_ku, deterministic (Q1)
+  transport_cost: [1, 10]             # c^tr per unit-km (Q2)
+  fixed_cost:                         # Fix_j (Table 1, D21)
+    collection: [100000, 1000000]
+    manufacturer: [70000000, 150000000]
+    redistributor: [100000, 1000000]
+  capacity:                           # Cap_ju, inflow in units (Table 1)
+    collection: [6000, 14000]
+    manufacturer: [15000, 45000]
+    redistributor: [6000, 14000]
+    recycling: [9000, 21000]
+    disposal: [6000, 14000]
+  unit_cost:                          # per unit (Table 1, D12)
+    disassembly: [10, 100]            # c^dis_au
+    repair: [10, 100]                 # c^rep_au
+    remanufacturing: [100, 1000]      # c^rem_mu
+    disposal: [10, 100]               # c^dsp_pu
+    shortage: [1000, 5000]            # c^sh_ku
+    holding: [10, 100]                # c^ex_ku
+  quality_shares:                     # gamma (anchor Sec. 5)
+    recycling: 0.2
+    remanufacturing: 0.5
+    repair: 0.2
+    disposal: 0.1
+  site_limits:                        # N_A, N_M, N_R, redundant (Q4)
+    collection: 5
+    manufacturer: 5
+    redistributor: 5
+  anchor_bands:                       # anchor Table 2; used only to validate scenario values
+    returns: {hi: [4001, 6000], mid: [2001, 4000], lo: [0, 2000]}
+    price: {hi: [140001, 160000], mid: [120001, 140000], lo: [100000, 120000]}
+
+uncertainty_levels:                   # D.1; marginal probabilities in the order hi, mid, lo
+  low:      {returns: [0.20, 0.70, 0.10], prices: [0.15, 0.70, 0.15]}
+  baseline: {returns: [0.25, 0.60, 0.15], prices: [0.20, 0.60, 0.20]}
+  high:     {returns: [0.35, 0.40, 0.25], prices: [0.30, 0.40, 0.30]}
+
+experiment:                           # D.2
+  models: [risk_neutral, mean_cvar, mean_masd, centered_cvar]
+  lambdas: [0, 0.5, 1, 2, 3, 5, 7.5, 10]   # lambda = 0 is run only for risk_neutral
+  alphas: [0.80, 0.90, 0.95]               # CVaR models only
+
+solver:                               # gurobipy parameters (roadmap Phase 2)
+  MIPGap: 1.0e-4                      # written 1.0e-4 so that PyYAML reads a float
+  TimeLimit: 600                      # seconds
+
+paths:
+  data_dir: data
+  results_dir: results
+  figures_dir: figures

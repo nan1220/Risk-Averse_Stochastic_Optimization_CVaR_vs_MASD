@@ -1,0 +1,257 @@
+case,check,passed,detail
+metrics,CVaR 0.80 of 1..10 equal prob = 9.5,True,
+metrics,CVaR 0.85 of 1..10 = (10*0.1 + 9*0.05)/0.15,True,
+metrics,"CVaR 0.80, unequal p, negative values, fractional atom",True,4.750000 vs 4.750000
+metrics,MASD hand example (= 1.675),True,1.675000
+metrics,random: CVaR sorting = Rockafellar-Uryasev (22),True,1.4e-13
+metrics,random: CVaR(F + Z) = F + CVaR(Z),True,1.8e-12
+metrics,random: MASD = half the mean absolute deviation,True,2.8e-14
+metrics,random: MASD <= CVaR - E <= MASD/(1-alpha) (D.3 item 3),True,5.7e-14
+fixture,feasibility (1) return availability,True,max violation 0.00e+00
+fixture,feasibility (2) recycling share,True,max violation 0.00e+00
+fixture,feasibility (3) remanufacturing share,True,max violation 0.00e+00
+fixture,feasibility (4) repair share,True,max violation 0.00e+00
+fixture,feasibility (5) disposal share,True,max violation 0.00e+00
+fixture,feasibility (4.15) conservation at A (implied),True,max violation 0.00e+00
+fixture,feasibility (6) balance at M,True,max violation 0.00e+00
+fixture,feasibility (7) balance at R,True,max violation 0.00e+00
+fixture,feasibility (8) delivered = sold + excess,True,max violation 0.00e+00
+fixture,feasibility (9) demand = sold + shortage,True,max violation 0.00e+00
+fixture,"feasibility D.3-7 sold = min(delivered, demand)",True,max violation 0.00e+00
+fixture,feasibility (10) capacity A,True,max violation 0.00e+00
+fixture,feasibility (11) capacity M,True,max violation 0.00e+00
+fixture,feasibility (12) capacity R,True,max violation 0.00e+00
+fixture,feasibility (13) capacity L,True,max violation 0.00e+00
+fixture,feasibility (14) capacity P,True,max violation 0.00e+00
+fixture,feasibility (15) site limits,True,max violation 0.00e+00
+fixture,feasibility (16) non-negativity,True,max violation -0.00e+00
+fixture,feasibility (16) binary y,True,max violation 0.00e+00
+fixture,feasibility closed sites carry no flow,True,max violation 0.00e+00
+fixture,model R_s (17) = independent,True,max abs diff 0.00e+00
+fixture,model Z_s (19) = independent,True,max abs diff 0.00e+00
+fixture,model F (18) = independent,True,max abs diff 0.00e+00
+fixture,model cost component purchase = independent,True,max abs diff 0.00e+00
+fixture,model cost component disassembly = independent,True,max abs diff 0.00e+00
+fixture,model cost component repair = independent,True,max abs diff 0.00e+00
+fixture,model cost component remanufacturing = independent,True,max abs diff 0.00e+00
+fixture,model cost component disposal = independent,True,max abs diff 0.00e+00
+fixture,model cost component transport = independent,True,max abs diff 0.00e+00
+fixture,model cost component shortage = independent,True,max abs diff 0.00e+00
+fixture,model cost component holding = independent,True,max abs diff 0.00e+00
+fixture,"solver sh, ex = recomputed from (8)-(9)",True,max abs diff 0.00e+00
+fixture,Gurobi objective = independent E[Pi],True,"obj 2598.800000, E[Pi] 2598.800000"
+fixture,status OPTIMAL,True,OPTIMAL
+fixture,MIP gap <= MIPGap setting,True,"gap 0.00e+00, bound 2598.800000"
+fixture,best bound consistent with gap,True,|bound - obj| / |obj| = 0.00e+00
+fixture,reference: y_A,True,max abs diff 0.00e+00
+fixture,reference: y_M,True,max abs diff 0.00e+00
+fixture,reference: y_R,True,max abs diff 0.00e+00
+fixture,reference: flows x_CA (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_AL (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_AP (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_AM (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_AR (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_AK (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_MR (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_MK (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: flows x_RK (all scenarios),True,max abs diff 0.00e+00
+fixture,reference: sales w,True,max abs diff 0.00e+00
+fixture,reference: shortage sh,True,max abs diff 0.00e+00
+fixture,reference: excess ex,True,max abs diff 0.00e+00
+fixture,reference: revenue R_s,True,max abs diff 0.00e+00
+fixture,reference: cost component purchase,True,max abs diff 0.00e+00
+fixture,reference: cost component disassembly,True,max abs diff 0.00e+00
+fixture,reference: cost component repair,True,max abs diff 0.00e+00
+fixture,reference: cost component remanufacturing,True,max abs diff 0.00e+00
+fixture,reference: cost component disposal,True,max abs diff 0.00e+00
+fixture,reference: cost component transport,True,max abs diff 0.00e+00
+fixture,reference: cost component shortage,True,max abs diff 0.00e+00
+fixture,reference: cost component holding,True,max abs diff 0.00e+00
+fixture,reference: operating cost Z_s,True,max abs diff 0.00e+00
+fixture,reference: fixed cost F,True,max abs diff 0.00e+00
+fixture,reference: profit Pi_s,True,max abs diff 0.00e+00
+fixture,reference: metric E_profit,True,max abs diff 4.55e-13
+fixture,reference: metric E_revenue,True,max abs diff 0.00e+00
+fixture,reference: metric fixed_cost,True,max abs diff 0.00e+00
+fixture,reference: metric E_operating_cost,True,max abs diff 0.00e+00
+fixture,reference: metric CVaR_Z_0.80,True,max abs diff 4.55e-13
+fixture,reference: metric CVaR_Z_0.90,True,max abs diff 2.27e-13
+fixture,reference: metric CVaR_Z_0.95,True,max abs diff 6.82e-13
+fixture,reference: metric centered_CVaR_Z_0.80,True,max abs diff 3.98e-13
+fixture,reference: metric centered_CVaR_Z_0.90,True,max abs diff 1.71e-13
+fixture,reference: metric centered_CVaR_Z_0.95,True,max abs diff 6.25e-13
+fixture,reference: metric CVaR_T_0.80,True,max abs diff 4.55e-13
+fixture,reference: metric CVaR_T_0.90,True,max abs diff 9.09e-13
+fixture,reference: metric CVaR_T_0.95,True,max abs diff 1.36e-12
+fixture,reference: metric CVaR_loss_0.80,True,max abs diff 4.55e-13
+fixture,reference: metric CVaR_loss_0.90,True,max abs diff 2.84e-14
+fixture,reference: metric CVaR_loss_0.95,True,max abs diff 3.69e-13
+fixture,reference: metric MASD_Z,True,max abs diff 3.55e-14
+fixture,reference: metric max_Z,True,max abs diff 0.00e+00
+fixture,reference: metric max_T,True,max abs diff 0.00e+00
+fixture,reference: metric MASD_loss,True,max abs diff 5.68e-14
+fixture,reference: metric min_profit,True,max abs diff 0.00e+00
+fixture,reference: Gurobi objective,True,max abs diff 9.09e-13
+fixture_forced_R,feasibility (1) return availability,True,max violation 0.00e+00
+fixture_forced_R,feasibility (2) recycling share,True,max violation 0.00e+00
+fixture_forced_R,feasibility (3) remanufacturing share,True,max violation 0.00e+00
+fixture_forced_R,feasibility (4) repair share,True,max violation 0.00e+00
+fixture_forced_R,feasibility (5) disposal share,True,max violation 0.00e+00
+fixture_forced_R,feasibility (4.15) conservation at A (implied),True,max violation 0.00e+00
+fixture_forced_R,feasibility (6) balance at M,True,max violation 0.00e+00
+fixture_forced_R,feasibility (7) balance at R,True,max violation 0.00e+00
+fixture_forced_R,feasibility (8) delivered = sold + excess,True,max violation 0.00e+00
+fixture_forced_R,feasibility (9) demand = sold + shortage,True,max violation 0.00e+00
+fixture_forced_R,"feasibility D.3-7 sold = min(delivered, demand)",True,max violation 0.00e+00
+fixture_forced_R,feasibility (10) capacity A,True,max violation 0.00e+00
+fixture_forced_R,feasibility (11) capacity M,True,max violation 0.00e+00
+fixture_forced_R,feasibility (12) capacity R,True,max violation 0.00e+00
+fixture_forced_R,feasibility (13) capacity L,True,max violation 0.00e+00
+fixture_forced_R,feasibility (14) capacity P,True,max violation 0.00e+00
+fixture_forced_R,feasibility (15) site limits,True,max violation 0.00e+00
+fixture_forced_R,feasibility (16) non-negativity,True,max violation -0.00e+00
+fixture_forced_R,feasibility (16) binary y,True,max violation 0.00e+00
+fixture_forced_R,feasibility closed sites carry no flow,True,max violation 0.00e+00
+fixture_forced_R,model R_s (17) = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model Z_s (19) = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model F (18) = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component purchase = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component disassembly = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component repair = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component remanufacturing = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component disposal = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component transport = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component shortage = independent,True,max abs diff 0.00e+00
+fixture_forced_R,model cost component holding = independent,True,max abs diff 0.00e+00
+fixture_forced_R,"solver sh, ex = recomputed from (8)-(9)",True,max abs diff 0.00e+00
+fixture_forced_R,Gurobi objective = independent E[Pi],True,"obj 1828.400000, E[Pi] 1828.400000"
+fixture_forced_R,status OPTIMAL,True,OPTIMAL
+fixture_forced_R,MIP gap <= MIPGap setting,True,"gap 0.00e+00, bound 1828.400000"
+fixture_forced_R,best bound consistent with gap,True,|bound - obj| / |obj| = 1.24e-16
+fixture_forced_R,reference: y_A,True,max abs diff 0.00e+00
+fixture_forced_R,reference: y_M,True,max abs diff 0.00e+00
+fixture_forced_R,reference: y_R,True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_CA (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_AL (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_AP (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_AM (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_AR (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_AK (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_MR (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_MK (all scenarios),True,max abs diff 0.00e+00
+fixture_forced_R,reference: flows x_RK (all scenarios),True,max abs diff 7.11e-15
+fixture_forced_R,reference: sales w,True,max abs diff 0.00e+00
+fixture_forced_R,reference: shortage sh,True,max abs diff 0.00e+00
+fixture_forced_R,reference: excess ex,True,max abs diff 0.00e+00
+fixture_forced_R,reference: transport cost per scenario,True,max abs diff 0.00e+00
+fixture_forced_R,reference: fixed cost F,True,max abs diff 0.00e+00
+fixture_forced_R,reference: E[Pi] (independent),True,max abs diff 0.00e+00
+fixture_forced_R,reference: Gurobi objective,True,max abs diff 2.27e-13
+instance_small/low,feasibility (1) return availability,True,max violation 0.00e+00
+instance_small/low,feasibility (2) recycling share,True,max violation 0.00e+00
+instance_small/low,feasibility (3) remanufacturing share,True,max violation 0.00e+00
+instance_small/low,feasibility (4) repair share,True,max violation 0.00e+00
+instance_small/low,feasibility (5) disposal share,True,max violation 0.00e+00
+instance_small/low,feasibility (4.15) conservation at A (implied),True,max violation 0.00e+00
+instance_small/low,feasibility (6) balance at M,True,max violation 0.00e+00
+instance_small/low,feasibility (7) balance at R,True,max violation 0.00e+00
+instance_small/low,feasibility (8) delivered = sold + excess,True,max violation 0.00e+00
+instance_small/low,feasibility (9) demand = sold + shortage,True,max violation 0.00e+00
+instance_small/low,"feasibility D.3-7 sold = min(delivered, demand)",True,max violation 0.00e+00
+instance_small/low,feasibility (10) capacity A,True,max violation 0.00e+00
+instance_small/low,feasibility (11) capacity M,True,max violation 0.00e+00
+instance_small/low,feasibility (12) capacity R,True,max violation 0.00e+00
+instance_small/low,feasibility (13) capacity L,True,max violation 0.00e+00
+instance_small/low,feasibility (14) capacity P,True,max violation 0.00e+00
+instance_small/low,feasibility (15) site limits,True,max violation 0.00e+00
+instance_small/low,feasibility (16) non-negativity,True,max violation -0.00e+00
+instance_small/low,feasibility (16) binary y,True,max violation 0.00e+00
+instance_small/low,feasibility closed sites carry no flow,True,max violation 0.00e+00
+instance_small/low,model R_s (17) = independent,True,max abs diff 0.00e+00
+instance_small/low,model Z_s (19) = independent,True,max abs diff 3.73e-09
+instance_small/low,model F (18) = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component purchase = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component disassembly = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component repair = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component remanufacturing = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component disposal = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component transport = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component shortage = independent,True,max abs diff 0.00e+00
+instance_small/low,model cost component holding = independent,True,max abs diff 0.00e+00
+instance_small/low,"solver sh, ex = recomputed from (8)-(9)",True,max abs diff 0.00e+00
+instance_small/low,Gurobi objective = independent E[Pi],True,"obj 69760513.522238, E[Pi] 69760513.522238"
+instance_small/low,status OPTIMAL,True,OPTIMAL
+instance_small/low,MIP gap <= MIPGap setting,True,"gap 1.07e-15, bound 69760513.522238"
+instance_small/low,best bound consistent with gap,True,|bound - obj| / |obj| = 1.07e-15
+instance_small/baseline,feasibility (1) return availability,True,max violation 0.00e+00
+instance_small/baseline,feasibility (2) recycling share,True,max violation 0.00e+00
+instance_small/baseline,feasibility (3) remanufacturing share,True,max violation 0.00e+00
+instance_small/baseline,feasibility (4) repair share,True,max violation 0.00e+00
+instance_small/baseline,feasibility (5) disposal share,True,max violation 0.00e+00
+instance_small/baseline,feasibility (4.15) conservation at A (implied),True,max violation 0.00e+00
+instance_small/baseline,feasibility (6) balance at M,True,max violation 0.00e+00
+instance_small/baseline,feasibility (7) balance at R,True,max violation 0.00e+00
+instance_small/baseline,feasibility (8) delivered = sold + excess,True,max violation 0.00e+00
+instance_small/baseline,feasibility (9) demand = sold + shortage,True,max violation 0.00e+00
+instance_small/baseline,"feasibility D.3-7 sold = min(delivered, demand)",True,max violation 0.00e+00
+instance_small/baseline,feasibility (10) capacity A,True,max violation 0.00e+00
+instance_small/baseline,feasibility (11) capacity M,True,max violation 0.00e+00
+instance_small/baseline,feasibility (12) capacity R,True,max violation 0.00e+00
+instance_small/baseline,feasibility (13) capacity L,True,max violation 0.00e+00
+instance_small/baseline,feasibility (14) capacity P,True,max violation 0.00e+00
+instance_small/baseline,feasibility (15) site limits,True,max violation 0.00e+00
+instance_small/baseline,feasibility (16) non-negativity,True,max violation -0.00e+00
+instance_small/baseline,feasibility (16) binary y,True,max violation 0.00e+00
+instance_small/baseline,feasibility closed sites carry no flow,True,max violation 0.00e+00
+instance_small/baseline,model R_s (17) = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model Z_s (19) = independent,True,max abs diff 3.73e-09
+instance_small/baseline,model F (18) = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component purchase = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component disassembly = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component repair = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component remanufacturing = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component disposal = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component transport = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component shortage = independent,True,max abs diff 0.00e+00
+instance_small/baseline,model cost component holding = independent,True,max abs diff 0.00e+00
+instance_small/baseline,"solver sh, ex = recomputed from (8)-(9)",True,max abs diff 0.00e+00
+instance_small/baseline,Gurobi objective = independent E[Pi],True,"obj 65078036.525115, E[Pi] 65078036.525115"
+instance_small/baseline,status OPTIMAL,True,OPTIMAL
+instance_small/baseline,MIP gap <= MIPGap setting,True,"gap 0.00e+00, bound 65078036.525115"
+instance_small/baseline,best bound consistent with gap,True,|bound - obj| / |obj| = 0.00e+00
+instance_small/high,feasibility (1) return availability,True,max violation 0.00e+00
+instance_small/high,feasibility (2) recycling share,True,max violation 0.00e+00
+instance_small/high,feasibility (3) remanufacturing share,True,max violation 0.00e+00
+instance_small/high,feasibility (4) repair share,True,max violation 0.00e+00
+instance_small/high,feasibility (5) disposal share,True,max violation 0.00e+00
+instance_small/high,feasibility (4.15) conservation at A (implied),True,max violation 0.00e+00
+instance_small/high,feasibility (6) balance at M,True,max violation 0.00e+00
+instance_small/high,feasibility (7) balance at R,True,max violation 0.00e+00
+instance_small/high,feasibility (8) delivered = sold + excess,True,max violation 0.00e+00
+instance_small/high,feasibility (9) demand = sold + shortage,True,max violation 0.00e+00
+instance_small/high,"feasibility D.3-7 sold = min(delivered, demand)",True,max violation 0.00e+00
+instance_small/high,feasibility (10) capacity A,True,max violation 0.00e+00
+instance_small/high,feasibility (11) capacity M,True,max violation 0.00e+00
+instance_small/high,feasibility (12) capacity R,True,max violation 0.00e+00
+instance_small/high,feasibility (13) capacity L,True,max violation 0.00e+00
+instance_small/high,feasibility (14) capacity P,True,max violation 0.00e+00
+instance_small/high,feasibility (15) site limits,True,max violation 0.00e+00
+instance_small/high,feasibility (16) non-negativity,True,max violation -0.00e+00
+instance_small/high,feasibility (16) binary y,True,max violation 0.00e+00
+instance_small/high,feasibility closed sites carry no flow,True,max violation 0.00e+00
+instance_small/high,model R_s (17) = independent,True,max abs diff 0.00e+00
+instance_small/high,model Z_s (19) = independent,True,max abs diff 3.73e-09
+instance_small/high,model F (18) = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component purchase = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component disassembly = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component repair = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component remanufacturing = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component disposal = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component transport = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component shortage = independent,True,max abs diff 0.00e+00
+instance_small/high,model cost component holding = independent,True,max abs diff 0.00e+00
+instance_small/high,"solver sh, ex = recomputed from (8)-(9)",True,max abs diff 0.00e+00
+instance_small/high,Gurobi objective = independent E[Pi],True,"obj 55713082.530869, E[Pi] 55713082.530868"
+instance_small/high,status OPTIMAL,True,OPTIMAL
+instance_small/high,MIP gap <= MIPGap setting,True,"gap 0.00e+00, bound 55713082.530869"
+instance_small/high,best bound consistent with gap,True,|bound - obj| / |obj| = 0.00e+00
