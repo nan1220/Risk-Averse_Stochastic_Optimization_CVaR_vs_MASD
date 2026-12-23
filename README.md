@@ -72,6 +72,7 @@ src/pilot_analysis.py        pilot tables (instance 1, baseline); helpers used b
 src/validate_results.py      validation of the complete dataset (750 runs)
 src/analysis.py              final tables and figures (roadmap outputs 1-5, findings L1-L5)
 src/visualization.py         figure functions (matplotlib)
+src/supplementary_figures.py supplementary presentation figures S1-S4 from stored results (no solver)
 data/                        generated instances (JSON) and scenario probabilities
 data/validation/             validation fixture (not an experimental instance)
 docs/formulation.md          mathematical model (v1.0, approved)
@@ -97,6 +98,7 @@ overwritten.
 | `analysis.py` | no | `<results_dir>/analysis/*.csv`, `<figures_dir>/*.png` |
 | `pilot_analysis.py --skip-resolve` | no | `<results_dir>/pilot/*.csv` (except `solver_resolve.csv`), `<figures_dir>/pilot/*.png` |
 | `pilot_analysis.py` (without the flag) | yes (50 settings) | the same, plus `<results_dir>/pilot/solver_resolve.csv` |
+| `supplementary_figures.py` | no | `<figures_dir>/supplementary/*.png`, `*.pdf`, `supplementary_values.csv` |
 
 `pilot_analysis.py` summarises the pilot setting (instance 1, baseline uncertainty) of the
 dataset in `<results_dir>`. Without `--skip-resolve` it also re-solves these 50 settings with
@@ -117,6 +119,15 @@ checkouts with either line-ending setting (`core.autocrlf` true and false, both 
 Windows) they pass all 24 checks and reproduce the committed tables and figures: figures byte
 for byte, CSV files with identical content. The scripts have not been run on Linux or macOS
 machines. Each command takes about 2–11 s.
+
+The supplementary figures are also built from the committed dataset only:
+
+```
+python src/supplementary_figures.py            # figures S1-S4 -> figures/supplementary/
+```
+
+This script is not covered by the fresh-checkout test above. Two consecutive runs in the same
+working copy gave identical PNG, PDF and CSV files; fresh checkouts were not tested.
 
 `validate_results.py` checks the following and exits with code 1 if any check fails:
 
@@ -255,6 +266,7 @@ Per-run values are in `results/results.csv` (`status`, `solver_optimal`, `runtim
 | `results/validation/` | validation of the models on the fixture and the small instance |
 | `results/analysis/`, `figures/` | final tables and figures (below) |
 | `results/pilot/`, `figures/pilot/` | pilot tables and figures (instance 1, baseline) |
+| `figures/supplementary/` | supplementary figures S1–S4 (instance 1), plotted values, and `FIGURE_NOTES.md` with captions, limitations and reproduction steps |
 | `results/failed_runs.csv` | unsuccessful attempts only; not present, because none occurred |
 
 **Solver logs.** The committed logs are Gurobi's original logs with one redaction: in the
