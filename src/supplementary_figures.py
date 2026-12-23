@@ -26,7 +26,7 @@ import pandas as pd
 import yaml
 
 from metrics import cvar, masd
-from visualization import COLOR, LABEL
+from visualization import ALPHA_STYLE, COLOR, LABEL
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = yaml.safe_load(open(ROOT / "config.yaml", encoding="utf-8"))
@@ -37,7 +37,8 @@ M = 1e6                      # all money in millions of currency units
 REL = 1e-9                   # relative tolerance for checks against stored values
 TEXT, GRID, WHITE = "#000000", "#d9d9d9", "#ffffff"
 GAIN, LOSS = "#4d4d4d", "#c0392b"   # waterfall steps (neutral, not model colours)
-ALPHA_MARKER = {0.80: "o", 0.90: "s", 0.95: "^", None: "D"}
+ALPHA_MARKER = {a: m for a, (m, _) in ALPHA_STYLE.items()}   # same markers and line styles
+ALPHA_LINE = {a: ls for a, (_, ls) in ALPHA_STYLE.items()}     # as the main figures
 LEVELS = ["low", "baseline", "high"]
 COST_GROUPS = {              # scenario_results.csv columns -> waterfall step
     "Purchase": ["cost_purchase"],
@@ -64,13 +65,18 @@ def style():
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.png", dpi=300, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
 
 
 def close(a, b, what):
     scale = max(1.0, abs(a), abs(b))
     assert abs(a - b) <= REL * scale, f"{what}: {a} vs {b}"
+
+
+def num(s):
+    """Numeric label with a typographic minus, as on the axis ticks."""
+    return s.replace("-", "\u2212")
 
 
 def record(figure, item, value, unit, source):
@@ -121,7 +127,7 @@ def expected(s, cols):
 
 # ---------------------------------------------------------------- S1 revenue-cost waterfalls
 
-def waterfall(ax, start_label, start, steps, end_label, end, color_start, color_end, fmt):
+def waterfall(ax, start_label, start, steps, end_label, end, color_start, color_end, fmt, end_alpha=1.0):
     labels = [start_label] + [k for k, _ in steps] + [end_label]
     x = np.arange(len(labels))
     level = start
@@ -134,13 +140,13 @@ def waterfall(ax, start_label, start, steps, end_label, end, color_start, color_
         level += d
         tops.append(level)
         up = d >= 0
-        ax.annotate(fmt(d, True), (i, level if up else level), xytext=(0, 3 if up else -3),
+        ax.annotate(num(fmt(d, True)), (i, level if up else level), xytext=(0, 3 if up else -3),
                     textcoords="offset points", ha="center", va="bottom" if up else "top", fontsize=8)
     close(level, end, f"waterfall end {end_label}")
     ax.plot([len(steps) - 0.7, len(steps) + 0.7], [level, level], color=TEXT, lw=0.7)
-    ax.bar(len(labels) - 1, end, color=color_end, width=0.6)
+    ax.bar(len(labels) - 1, end, color=color_end, alpha=end_alpha, width=0.6)
     for i, v in ((0, start), (len(labels) - 1, end)):
-        ax.annotate(fmt(v, False), (i, v), xytext=(0, 3 if v >= 0 else -3), textcoords="offset points",
+        ax.annotate(num(fmt(v, False)), (i, v), xytext=(0, 3 if v >= 0 else -3), textcoords="offset points",
                     ha="center", va="bottom" if v >= 0 else "top", fontsize=8, fontweight="bold")
     ax.set_xticks(x, labels, fontsize=8)
     ax.grid(axis="x", visible=False)
@@ -172,7 +178,7 @@ def fig_s1(res, scen):
         pad = 0.18 * (hi - lo)
         ax.set_ylim(lo - pad, hi + pad)
         ax.set_title(title, loc="left")
-        ax.set_ylabel("Expected profit E[Π] (M)")
+        ax.set_ylabel("Expected profit E[Π] (million)")
         for k, d in steps:
             record("S1", f"{model} lam={lam:g}: {k.replace('-' + chr(10), '').replace(chr(10), ' ')}", d, "M", rid("baseline", model, lam, alpha))
         record("S1", f"{model} lam={lam:g}: E[Pi]", r.E_profit / M, "M", rid("baseline", model, lam, alpha))
@@ -201,33 +207,33 @@ def fig_s2(res, scen):
                 g = g.sort_values("lambda")
                 g_op = g[~g.network_closed.astype(bool)]     # no line to the shutdown points
                 ax.plot(g_op["CVaR_loss_0.90"] / M, g_op.E_profit / M, color=COLOR[model], lw=0.9, alpha=0.6,
-                        ls="-" if a in (None, 0.90) else ":")
+                        ls=ALPHA_LINE[a])
                 for expl, gg in g.groupby("exploratory"):
                     ax.plot(gg["CVaR_loss_0.90"] / M, gg.E_profit / M, ls="none", marker=ALPHA_MARKER[a], ms=6,
                             mfc=WHITE if expl else COLOR[model], mec=COLOR[model], mew=1.3)
         rn = d[d.model == "risk_neutral"].iloc[0]
         ax.plot(rn["CVaR_loss_0.90"] / M, rn.E_profit / M, marker="*", ms=15, color=COLOR["risk_neutral"],
                 mec=TEXT, mew=0.6, ls="none", zorder=5)
-        ax.set_xlabel("CVaR$_{0.90}$ of profit loss (M)  ← better")
-        ax.set_ylabel("Expected profit E[Π] (M)")
+        ax.set_xlabel("CVaR$_{0.90}$ of profit loss (million)  ← better")
+        ax.set_ylabel("Expected profit E[Π] (million)")
     ax_full, ax_zoom = axes
     ax_full.set_title("(a) All 50 configurations", loc="left")
     shut = d[d.network_closed.astype(bool)]
     assert set(shut.model) == {"mean_cvar"} and set(shut["lambda"]) == {7.5, 10}
     sv = shut.iloc[0]
-    ax_full.annotate(f"Mean–CVaR shutdown\n(λ = 7.5, 10; all α)\nE[Π] = {sv.E_profit / M:.2f}",
+    ax_full.annotate(f"Mean–CVaR shutdown\n(λ = 7.5, 10; all α)\nE[Π] = " + num(f"{sv.E_profit / M:.2f}"),
                      (sv["CVaR_loss_0.90"] / M, sv.E_profit / M), xytext=(-125, 40), textcoords="offset points",
                      fontsize=8, arrowprops=dict(arrowstyle="->", color=TEXT, lw=0.7))
     op = d[~d.network_closed.astype(bool)]
     x0, x1 = op["CVaR_loss_0.90"].min() / M, op["CVaR_loss_0.90"].max() / M
     y0, y1 = op.E_profit.min() / M, op.E_profit.max() / M
-    ax_full.add_patch(plt.Rectangle((x0 - 2, y0 - 3), x1 - x0 + 4, y1 - y0 + 6, fill=False, ec=TEXT, lw=0.7, ls="--"))
+    ax_full.add_patch(plt.Rectangle((x0 - 2, y0 - 3), x1 - x0 + 4, y1 - y0 + 9, fill=False, ec=TEXT, lw=0.7, ls="--"))
     ax_full.annotate("zoom (b)", (x1 + 2, y0 - 3), xytext=(4, -12), textcoords="offset points", fontsize=8)
     ax_zoom.set_xlim(x0 - 2, x1 + 2)
-    ax_zoom.set_ylim(y0 - 3, y1 + 3)
+    ax_zoom.set_ylim(y0 - 3, y1 + 6)   # headroom for the risk-neutral note
     ax_zoom.set_title("(b) Operating networks (zoom)", loc="left")
     # lambda labels for the alpha = 0.90 / MASD series; (model, label) -> (lambda used for position, offset)
-    labels = {("mean_cvar", "λ = 2"): (2, (8, -3)), ("mean_cvar", "λ = 3, 5"): (3, (8, 2)),
+    labels = {("mean_cvar", "λ = 2"): (2, (11, -4)), ("mean_cvar", "λ = 3, 5"): (3, (8, 2)),
               ("mean_masd", "λ = 1"): (1, (2, 7)), ("mean_masd", "λ = 2"): (2, (-6, 7)),
               ("mean_masd", "λ = 3"): (3, (-12, 7)), ("mean_masd", "λ = 5"): (5, (2, -13)),
               ("mean_masd", "λ = 7.5"): (7.5, (-8, 7)), ("mean_masd", "λ = 10"): (10, (-8, 7)),
@@ -242,21 +248,20 @@ def fig_s2(res, scen):
               np.isclose(op["CVaR_loss_0.90"], rn["CVaR_loss_0.90"], rtol=REL, atol=1e-3)]
     expect = {("risk_neutral", 0)} | {(m, 0.5) for m in ["mean_cvar", "mean_masd", "centered_cvar"]} | {("mean_cvar", 1), ("mean_cvar", 2)}
     assert set(zip(same.model, same["lambda"])) == expect and len(same) == 12, "annotation text no longer matches"
-    ax_zoom.annotate(f"Risk-neutral (λ = 0) and {len(same) - 1} risk-averse configurations\n"
-                     "with the same values (all models at λ = 0.5;\nmean–CVaR at λ = 1, and λ = 2 for α = 0.80)",
-                     (rn["CVaR_loss_0.90"] / M, rn.E_profit / M), xytext=(45, -200), textcoords="offset points",
-                     fontsize=8, va="center", arrowprops=dict(arrowstyle="->", color=TEXT, lw=0.7))
+    ax_zoom.annotate(f"Risk-neutral (λ = 0) and {len(same) - 1} risk-averse configurations with the same values:\n"
+                     "all models at λ = 0.5; mean–CVaR at λ = 1, and λ = 2 for α = 0.80",
+                     (rn["CVaR_loss_0.90"] / M, rn.E_profit / M), xytext=(16, 14), textcoords="offset points",
+                     fontsize=8, va="bottom", arrowprops=dict(arrowstyle="->", color=TEXT, lw=0.7, relpos=(0, 0)))
     handles = [plt.Line2D([], [], marker="*", ms=12, color=COLOR["risk_neutral"], ls="none", mec=TEXT, mew=0.6,
                           label=LABEL["risk_neutral"])]
     handles += [plt.Line2D([], [], color=COLOR[m], marker="s", ls="-", label=LABEL[m]) for m in ["mean_cvar", "mean_masd", "centered_cvar"]]
-    handles += [plt.Line2D([], [], color=TEXT, marker=ALPHA_MARKER[a], ls="none", mfc=WHITE if a is None else TEXT,
-                           label=lab) for a, lab in ((0.80, "α = 0.80"), (0.90, "α = 0.90"), (0.95, "α = 0.95"))]
-    handles += [plt.Line2D([], [], color=TEXT, marker="D", ls="none", label="MASD (no α)"),
+    handles += [plt.Line2D([], [], color=TEXT, marker=ALPHA_MARKER[a], ls=ALPHA_LINE[a], lw=0.9, label=lab) for a, lab in ((0.80, "α = 0.80"), (0.90, "α = 0.90"), (0.95, "α = 0.95"))]
+    handles += [plt.Line2D([], [], color=TEXT, marker="D", ls=ALPHA_LINE[None], lw=0.9, label="MASD (no α)"),
                 plt.Line2D([], [], color=TEXT, marker="o", mfc=WHITE, ls="none", label="hollow = exploratory\n(λ > 1, MASD and\ncentered CVaR)")]
     ax_zoom.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8)
     fig.text(0.0, -0.04, "Instance 1, baseline uncertainty. Profit loss ℓ = −Π; a negative CVaR means that even the "
-             "worst 10 % of outcomes are profits. Lines connect λ values of one series (solid: α = 0.90 or MASD; dotted: "
-             "α = 0.80, 0.95).\nProfit-loss CVaR is an evaluation metric only; no model optimises it.", fontsize=8, ha="left", va="top")
+             "worst 10 % of outcomes are profits. Lines connect λ values of one series; marker and line style by α as in the main figures "
+             "(solid: α = 0.80 or MASD, dashed: 0.90, dotted: 0.95).\nProfit-loss CVaR is an evaluation metric only; no model optimises it.", fontsize=8, ha="left", va="top")
     for _, r in d.iterrows():
         record("S2", f"{r.run_id}: E[Pi]", r.E_profit / M, "M", r.run_id)
         record("S2", f"{r.run_id}: CVaR0.90(loss)", r["CVaR_loss_0.90"] / M, "M", r.run_id)
@@ -288,16 +293,17 @@ def fig_s3(res, scen):
     fig, ax = plt.subplots(figsize=(9.0, 5.0))
     fmt = (lambda v, d: f"{v:+,.2f}" if d else f"{v:,.2f}")
     waterfall(ax, "Open design\n(λ = 5 optimum)\nobjective at λ = 7.5", obj_open, steps,
-              "Shutdown\nobjective\nat λ = 7.5", obj_shut, COLOR["mean_cvar"], COLOR["risk_neutral"], fmt)
+              "Shutdown\nobjective\nat λ = 7.5", obj_shut, COLOR["mean_cvar"], COLOR["mean_cvar"], fmt,
+              end_alpha=0.45)
     ax.axhline(0, color=TEXT, lw=0.8)
-    ax.set_ylabel("Mean–CVaR objective (27) at λ = 7.5 (M)")
+    ax.set_ylabel("Mean–CVaR objective (27) at λ = 7.5 (million)")
     ax.set_ylim(-1700, 900)
     ax.set_title("Why mean–CVaR closes the network (instance 1, baseline, α = 0.90)", loc="left")
     box = (f"Objective = E[Π] − λ·[F + CVaR$_{{0.90}}$(Z)]\n"
-           f"Open:      E[Π] = {op.E_profit / M:,.2f},  F = {op.fixed_cost / M:.2f},  CVaR = {op['CVaR_Z_0.90'] / M:.2f}\n"
-           f"Shutdown: E[Π] = {sh.E_profit / M:,.2f},  F = 0,  CVaR = {sh['CVaR_Z_0.90'] / M:.2f} (all demand short)\n"
+           f"Open:          E[Π] = {op.E_profit / M:,.2f},  F = {op.fixed_cost / M:.2f},  CVaR = {op['CVaR_Z_0.90'] / M:.2f}\n"
+           "Shutdown: E[Π] = " + num(f"{sh.E_profit / M:,.2f}") + f",  F = 0,  CVaR = {sh['CVaR_Z_0.90'] / M:.2f} (all demand short)\n"
            f"Shutdown preferred for λ > {lam_star:.2f} (this pair of solutions)")
-    ax.text(0.99, 0.97, box, transform=ax.transAxes, ha="right", va="top", fontsize=8,
+    ax.text(0.99, 0.97, box, transform=ax.transAxes, ha="right", va="top", fontsize=8, multialignment="left",
             bbox=dict(boxstyle="round,pad=0.4", fc=WHITE, ec=GRID))
     fig.text(0.0, -0.03, "Reference = stored λ = 5 optimum (last open design), evaluated with λ = 7.5 from its stored "
              "E[Π], F and CVaR. The best open design at λ = 7.5 is not stored; the solver's choice of shutdown\nshows "
@@ -338,11 +344,13 @@ def fig_s4(res, scen):
         ax1.bar(pos, red, **kw)
         ax2.bar(pos, exc, **kw)
         for xi, v in zip(pos, red):
-            ax1.annotate(f"{v:.1f}", (xi, v), xytext=(0, 2 if v >= 0 else -9), textcoords="offset points",
+            ax1.annotate(num(f"{v:.1f}"), (xi, v), xytext=(0, 2 if v >= 0 else -9), textcoords="offset points",
                          ha="center", fontsize=6.5)
         for xi, v in zip(pos, exc):
             ax2.annotate(f"{v:.0f}", (xi, v), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=6.5)
     ax1.axhline(0, color=TEXT, lw=0.8)
+    for ax in (ax1, ax2):
+        ax.grid(axis="x", visible=False)
     ax1.margins(y=0.12)
     ax1.set_ylabel("MASD(Z) reduction vs\nrisk-neutral (%)")
     ax1.set_title("(a) Dispersion of operating cost", loc="left")
@@ -352,7 +360,8 @@ def fig_s4(res, scen):
     ax2.set_xlabel("Uncertainty level (same scenario values, wider probability spread)")
     ax1.legend(fontsize=7.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.32))
     fig.text(0.0, -0.01, "Instance 1. Reduction = (MASD$_{RN}$ − MASD)/MASD$_{RN}$; negative = MASD higher than "
-             "risk-neutral. Faded bars: λ = 3; hatched: exploratory (λ > 1 for MASD and centered CVaR).",
+             "risk-neutral. Faded bars: λ = 3; hatched: exploratory (λ > 1 for MASD and centered CVaR).\n"
+             "Mean–CVaR at λ = 1 has the same E[Π], F and MASD(Z) as risk-neutral on all three levels (0.0 %, 0 units).",
              fontsize=8, ha="left", va="top")
     fig.tight_layout()
     save(fig, "S4_masd_reduction_and_excess_instance1")

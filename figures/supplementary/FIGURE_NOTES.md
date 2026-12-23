@@ -6,8 +6,25 @@ script checks every plotted run against the stored values. It verifies status OP
 passed checks, the scenario identities (17), (19) and (20), and the expectations
 E[R], E[Z], E[Π] and E[excess]. It also recomputes MASD(Z), CVaR0.90(Z) and CVaR0.90(loss)
 with `src/metrics.py` (relative tolerance 1e-9). Every plotted number is listed in
-`supplementary_values.csv`. Money is in millions (M); model colours are the same as in the
-main figures. Each figure is saved as PNG (300 dpi) and PDF (vector).
+`supplementary_values.csv`. Money is in millions (M). Model colours, α markers and α line
+styles are the same as in the main figures. Each figure is saved as PNG (300 dpi) and PDF
+(vector).
+
+## Reproduction
+
+From the repository root, with the pinned packages (`python -m pip install -r requirements.txt`):
+
+```
+python src/supplementary_figures.py
+```
+
+- The script needs no solver and no Gurobi licence. It reads only `config.yaml` (paths),
+  `results/results.csv` and `results/scenario_results.csv`, and imports helpers from
+  `src/metrics.py` and `src/visualization.py`.
+- It rewrites only this folder: the 8 figure files and `supplementary_values.csv`. It stops with
+  an `AssertionError` if any stored value fails a check.
+- With the package versions in `requirements.txt`, a second run gives byte-identical PNG, PDF
+  and CSV files (checked with numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2, PyYAML 6.0.3).
 
 ## S1: Revenue–cost waterfalls (instance 1, baseline)
 
