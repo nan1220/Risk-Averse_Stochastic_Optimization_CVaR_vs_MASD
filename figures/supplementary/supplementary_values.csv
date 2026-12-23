@@ -1,0 +1,162 @@
+figure,item,value,unit,source
+S1,mean_cvar lam=3: Sales revenue,-30.938291479009866,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Recycl. revenue,-0.9507760427436233,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Fixed cost,-0.0,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Purchase,2.3769401068590583,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Processing*,0.1689064033557279,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Transport,0.24988804482099414,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Shortage,-0.3028556177295507,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: Holding,1.874442376450411e-18,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_cvar lam=3: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.90_lam3
+S1,mean_masd lam=1: Sales revenue,0.33563103059053423,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Recycl. revenue,0.43121999857165666,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Fixed cost,-0.0,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Purchase,-1.0780499964291752,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Processing*,-0.1005271655398421,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Transport,-0.1571206012311168,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Shortage,-0.698442657559555,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: Holding,-0.0036308336575319364,M,inst1_baseline_mean_masd_ana_lam1
+S1,mean_masd lam=1: E[Pi],1148.6047881360964,M,inst1_baseline_mean_masd_ana_lam1
+S1,risk_neutral: E[Pi],1149.875708361351,M,inst1_baseline_risk_neutral_ana_lam0
+S2,inst1_baseline_risk_neutral_ana_lam0: E[Pi],1149.875708361351,M,inst1_baseline_risk_neutral_ana_lam0
+S2,inst1_baseline_risk_neutral_ana_lam0: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_risk_neutral_ana_lam0
+S2,inst1_baseline_mean_cvar_a0.80_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.80_lam0.5
+S2,inst1_baseline_mean_cvar_a0.80_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.80_lam0.5
+S2,inst1_baseline_mean_cvar_a0.80_lam1: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.80_lam1
+S2,inst1_baseline_mean_cvar_a0.80_lam1: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.80_lam1
+S2,inst1_baseline_mean_cvar_a0.80_lam2: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.80_lam2
+S2,inst1_baseline_mean_cvar_a0.80_lam2: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.80_lam2
+S2,inst1_baseline_mean_cvar_a0.80_lam3: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.80_lam3
+S2,inst1_baseline_mean_cvar_a0.80_lam3: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.80_lam3
+S2,inst1_baseline_mean_cvar_a0.80_lam5: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.80_lam5
+S2,inst1_baseline_mean_cvar_a0.80_lam5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.80_lam5
+S2,inst1_baseline_mean_cvar_a0.80_lam7.5: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.80_lam7.5
+S2,inst1_baseline_mean_cvar_a0.80_lam7.5: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.80_lam7.5
+S2,inst1_baseline_mean_cvar_a0.80_lam10: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.80_lam10
+S2,inst1_baseline_mean_cvar_a0.80_lam10: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.80_lam10
+S2,inst1_baseline_mean_cvar_a0.90_lam0.5: E[Pi],1149.8757083613511,M,inst1_baseline_mean_cvar_a0.90_lam0.5
+S2,inst1_baseline_mean_cvar_a0.90_lam0.5: CVaR0.90(loss),-431.2373290550687,M,inst1_baseline_mean_cvar_a0.90_lam0.5
+S2,inst1_baseline_mean_cvar_a0.90_lam1: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.90_lam1
+S2,inst1_baseline_mean_cvar_a0.90_lam1: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.90_lam1
+S2,inst1_baseline_mean_cvar_a0.90_lam2: E[Pi],1148.2630766437692,M,inst1_baseline_mean_cvar_a0.90_lam2
+S2,inst1_baseline_mean_cvar_a0.90_lam2: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.90_lam2
+S2,inst1_baseline_mean_cvar_a0.90_lam3: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.90_lam3
+S2,inst1_baseline_mean_cvar_a0.90_lam3: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.90_lam3
+S2,inst1_baseline_mean_cvar_a0.90_lam5: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.90_lam5
+S2,inst1_baseline_mean_cvar_a0.90_lam5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.90_lam5
+S2,inst1_baseline_mean_cvar_a0.90_lam7.5: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.90_lam7.5
+S2,inst1_baseline_mean_cvar_a0.90_lam7.5: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.90_lam7.5
+S2,inst1_baseline_mean_cvar_a0.90_lam10: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.90_lam10
+S2,inst1_baseline_mean_cvar_a0.90_lam10: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.90_lam10
+S2,inst1_baseline_mean_cvar_a0.95_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.95_lam0.5
+S2,inst1_baseline_mean_cvar_a0.95_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.95_lam0.5
+S2,inst1_baseline_mean_cvar_a0.95_lam1: E[Pi],1149.875708361351,M,inst1_baseline_mean_cvar_a0.95_lam1
+S2,inst1_baseline_mean_cvar_a0.95_lam1: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.95_lam1
+S2,inst1_baseline_mean_cvar_a0.95_lam2: E[Pi],1148.263076643769,M,inst1_baseline_mean_cvar_a0.95_lam2
+S2,inst1_baseline_mean_cvar_a0.95_lam2: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.95_lam2
+S2,inst1_baseline_mean_cvar_a0.95_lam3: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.95_lam3
+S2,inst1_baseline_mean_cvar_a0.95_lam3: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.95_lam3
+S2,inst1_baseline_mean_cvar_a0.95_lam5: E[Pi],1120.479519776904,M,inst1_baseline_mean_cvar_a0.95_lam5
+S2,inst1_baseline_mean_cvar_a0.95_lam5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_cvar_a0.95_lam5
+S2,inst1_baseline_mean_cvar_a0.95_lam7.5: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.95_lam7.5
+S2,inst1_baseline_mean_cvar_a0.95_lam7.5: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.95_lam7.5
+S2,inst1_baseline_mean_cvar_a0.95_lam10: E[Pi],-36.18070456246948,M,inst1_baseline_mean_cvar_a0.95_lam10
+S2,inst1_baseline_mean_cvar_a0.95_lam10: CVaR0.90(loss),36.18070456246947,M,inst1_baseline_mean_cvar_a0.95_lam10
+S2,inst1_baseline_mean_masd_ana_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_mean_masd_ana_lam0.5
+S2,inst1_baseline_mean_masd_ana_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_mean_masd_ana_lam0.5
+S2,inst1_baseline_mean_masd_ana_lam1: E[Pi],1148.6047881360964,M,inst1_baseline_mean_masd_ana_lam1
+S2,inst1_baseline_mean_masd_ana_lam1: CVaR0.90(loss),-428.6369094859444,M,inst1_baseline_mean_masd_ana_lam1
+S2,inst1_baseline_mean_masd_ana_lam2: E[Pi],1147.2345103142843,M,inst1_baseline_mean_masd_ana_lam2
+S2,inst1_baseline_mean_masd_ana_lam2: CVaR0.90(loss),-422.83657679375796,M,inst1_baseline_mean_masd_ana_lam2
+S2,inst1_baseline_mean_masd_ana_lam3: E[Pi],1146.620822781652,M,inst1_baseline_mean_masd_ana_lam3
+S2,inst1_baseline_mean_masd_ana_lam3: CVaR0.90(loss),-420.60465378598315,M,inst1_baseline_mean_masd_ana_lam3
+S2,inst1_baseline_mean_masd_ana_lam5: E[Pi],1146.3072359783678,M,inst1_baseline_mean_masd_ana_lam5
+S2,inst1_baseline_mean_masd_ana_lam5: CVaR0.90(loss),-419.6622412962662,M,inst1_baseline_mean_masd_ana_lam5
+S2,inst1_baseline_mean_masd_ana_lam7.5: E[Pi],1145.32834496305,M,inst1_baseline_mean_masd_ana_lam7.5
+S2,inst1_baseline_mean_masd_ana_lam7.5: CVaR0.90(loss),-414.77423553530116,M,inst1_baseline_mean_masd_ana_lam7.5
+S2,inst1_baseline_mean_masd_ana_lam10: E[Pi],1142.8068455589807,M,inst1_baseline_mean_masd_ana_lam10
+S2,inst1_baseline_mean_masd_ana_lam10: CVaR0.90(loss),-398.376888797093,M,inst1_baseline_mean_masd_ana_lam10
+S2,inst1_baseline_centered_cvar_a0.80_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_centered_cvar_a0.80_lam0.5
+S2,inst1_baseline_centered_cvar_a0.80_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_centered_cvar_a0.80_lam0.5
+S2,inst1_baseline_centered_cvar_a0.80_lam1: E[Pi],1145.1107292505387,M,inst1_baseline_centered_cvar_a0.80_lam1
+S2,inst1_baseline_centered_cvar_a0.80_lam1: CVaR0.90(loss),-428.3860052179477,M,inst1_baseline_centered_cvar_a0.80_lam1
+S2,inst1_baseline_centered_cvar_a0.80_lam2: E[Pi],1137.8883404742705,M,inst1_baseline_centered_cvar_a0.80_lam2
+S2,inst1_baseline_centered_cvar_a0.80_lam2: CVaR0.90(loss),-418.9254535594222,M,inst1_baseline_centered_cvar_a0.80_lam2
+S2,inst1_baseline_centered_cvar_a0.80_lam3: E[Pi],1136.9664826835915,M,inst1_baseline_centered_cvar_a0.80_lam3
+S2,inst1_baseline_centered_cvar_a0.80_lam3: CVaR0.90(loss),-418.7233619854308,M,inst1_baseline_centered_cvar_a0.80_lam3
+S2,inst1_baseline_centered_cvar_a0.80_lam5: E[Pi],1135.957307496825,M,inst1_baseline_centered_cvar_a0.80_lam5
+S2,inst1_baseline_centered_cvar_a0.80_lam5: CVaR0.90(loss),-418.7233619854308,M,inst1_baseline_centered_cvar_a0.80_lam5
+S2,inst1_baseline_centered_cvar_a0.80_lam7.5: E[Pi],1130.494934540259,M,inst1_baseline_centered_cvar_a0.80_lam7.5
+S2,inst1_baseline_centered_cvar_a0.80_lam7.5: CVaR0.90(loss),-398.17479722310173,M,inst1_baseline_centered_cvar_a0.80_lam7.5
+S2,inst1_baseline_centered_cvar_a0.80_lam10: E[Pi],1123.4375469930565,M,inst1_baseline_centered_cvar_a0.80_lam10
+S2,inst1_baseline_centered_cvar_a0.80_lam10: CVaR0.90(loss),-389.7950091307273,M,inst1_baseline_centered_cvar_a0.80_lam10
+S2,inst1_baseline_centered_cvar_a0.90_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_centered_cvar_a0.90_lam0.5
+S2,inst1_baseline_centered_cvar_a0.90_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_centered_cvar_a0.90_lam0.5
+S2,inst1_baseline_centered_cvar_a0.90_lam1: E[Pi],1143.2439511191521,M,inst1_baseline_centered_cvar_a0.90_lam1
+S2,inst1_baseline_centered_cvar_a0.90_lam1: CVaR0.90(loss),-428.24784958441904,M,inst1_baseline_centered_cvar_a0.90_lam1
+S2,inst1_baseline_centered_cvar_a0.90_lam2: E[Pi],1137.284883943455,M,inst1_baseline_centered_cvar_a0.90_lam2
+S2,inst1_baseline_centered_cvar_a0.90_lam2: CVaR0.90(loss),-418.92545355942184,M,inst1_baseline_centered_cvar_a0.90_lam2
+S2,inst1_baseline_centered_cvar_a0.90_lam3: E[Pi],1136.966482683592,M,inst1_baseline_centered_cvar_a0.90_lam3
+S2,inst1_baseline_centered_cvar_a0.90_lam3: CVaR0.90(loss),-418.7233619854313,M,inst1_baseline_centered_cvar_a0.90_lam3
+S2,inst1_baseline_centered_cvar_a0.90_lam5: E[Pi],1135.957307496825,M,inst1_baseline_centered_cvar_a0.90_lam5
+S2,inst1_baseline_centered_cvar_a0.90_lam5: CVaR0.90(loss),-418.7233619854308,M,inst1_baseline_centered_cvar_a0.90_lam5
+S2,inst1_baseline_centered_cvar_a0.90_lam7.5: E[Pi],1130.4949345402588,M,inst1_baseline_centered_cvar_a0.90_lam7.5
+S2,inst1_baseline_centered_cvar_a0.90_lam7.5: CVaR0.90(loss),-398.17479722310173,M,inst1_baseline_centered_cvar_a0.90_lam7.5
+S2,inst1_baseline_centered_cvar_a0.90_lam10: E[Pi],1123.4375469930565,M,inst1_baseline_centered_cvar_a0.90_lam10
+S2,inst1_baseline_centered_cvar_a0.90_lam10: CVaR0.90(loss),-389.79500913072826,M,inst1_baseline_centered_cvar_a0.90_lam10
+S2,inst1_baseline_centered_cvar_a0.95_lam0.5: E[Pi],1149.875708361351,M,inst1_baseline_centered_cvar_a0.95_lam0.5
+S2,inst1_baseline_centered_cvar_a0.95_lam0.5: CVaR0.90(loss),-431.2373290550686,M,inst1_baseline_centered_cvar_a0.95_lam0.5
+S2,inst1_baseline_centered_cvar_a0.95_lam1: E[Pi],1143.5945043260901,M,inst1_baseline_centered_cvar_a0.95_lam1
+S2,inst1_baseline_centered_cvar_a0.95_lam1: CVaR0.90(loss),-428.1248126921077,M,inst1_baseline_centered_cvar_a0.95_lam1
+S2,inst1_baseline_centered_cvar_a0.95_lam2: E[Pi],1137.2848839434553,M,inst1_baseline_centered_cvar_a0.95_lam2
+S2,inst1_baseline_centered_cvar_a0.95_lam2: CVaR0.90(loss),-418.9254535594218,M,inst1_baseline_centered_cvar_a0.95_lam2
+S2,inst1_baseline_centered_cvar_a0.95_lam3: E[Pi],1136.9664826835915,M,inst1_baseline_centered_cvar_a0.95_lam3
+S2,inst1_baseline_centered_cvar_a0.95_lam3: CVaR0.90(loss),-418.7233619854308,M,inst1_baseline_centered_cvar_a0.95_lam3
+S2,inst1_baseline_centered_cvar_a0.95_lam5: E[Pi],1135.9573074968253,M,inst1_baseline_centered_cvar_a0.95_lam5
+S2,inst1_baseline_centered_cvar_a0.95_lam5: CVaR0.90(loss),-418.7233619854308,M,inst1_baseline_centered_cvar_a0.95_lam5
+S2,inst1_baseline_centered_cvar_a0.95_lam7.5: E[Pi],1130.494934540259,M,inst1_baseline_centered_cvar_a0.95_lam7.5
+S2,inst1_baseline_centered_cvar_a0.95_lam7.5: CVaR0.90(loss),-398.17479722310173,M,inst1_baseline_centered_cvar_a0.95_lam7.5
+S2,inst1_baseline_centered_cvar_a0.95_lam10: E[Pi],1123.4375469930565,M,inst1_baseline_centered_cvar_a0.95_lam10
+S2,inst1_baseline_centered_cvar_a0.95_lam10: CVaR0.90(loss),-389.7950091307273,M,inst1_baseline_centered_cvar_a0.95_lam10
+S3,Expected profit sacrifice ΔE[Π],-1156.6602243393736,M,inst1_baseline_mean_cvar_a0.90_lam5 / inst1_baseline_mean_cvar_a0.90_lam7.5
+S3,Fixed-cost penalty avoided λ·ΔF,572.13482949264,M,inst1_baseline_mean_cvar_a0.90_lam5 / inst1_baseline_mean_cvar_a0.90_lam7.5
+S3,Operating-cost CVaR penalty avoided λ·ΔCVaR$_{0.90}$(Z),646.1793346281383,M,inst1_baseline_mean_cvar_a0.90_lam5 / inst1_baseline_mean_cvar_a0.90_lam7.5
+S3,open objective at lambda=7.5,-369.1899285623953,M,inst1_baseline_mean_cvar_a0.90_lam5
+S3,shutdown objective at lambda=7.5 (= stored objective),-307.5359887809905,M,inst1_baseline_mean_cvar_a0.90_lam7.5
+S3,break-even lambda for this pair,7.120455411273792,-,inst1_baseline_mean_cvar_a0.90_lam5 / inst1_baseline_mean_cvar_a0.90_lam7.5
+S4,low mean_cvar lam=1: MASD(Z) reduction,1.1767108726023133e-13,%,inst1_low_mean_cvar_a0.90_lam1
+S4,low mean_cvar lam=1: E[excess],0.0,units,inst1_low_mean_cvar_a0.90_lam1
+S4,baseline mean_cvar lam=1: MASD(Z) reduction,0.0,%,inst1_baseline_mean_cvar_a0.90_lam1
+S4,baseline mean_cvar lam=1: E[excess],0.0,units,inst1_baseline_mean_cvar_a0.90_lam1
+S4,high mean_cvar lam=1: MASD(Z) reduction,1.2154810298405177e-13,%,inst1_high_mean_cvar_a0.90_lam1
+S4,high mean_cvar lam=1: E[excess],0.0,units,inst1_high_mean_cvar_a0.90_lam1
+S4,low mean_cvar lam=3: MASD(Z) reduction,7.388818070456825,%,inst1_low_mean_cvar_a0.90_lam3
+S4,low mean_cvar lam=3: E[excess],0.0,units,inst1_low_mean_cvar_a0.90_lam3
+S4,baseline mean_cvar lam=3: MASD(Z) reduction,9.629879805359446,%,inst1_baseline_mean_cvar_a0.90_lam3
+S4,baseline mean_cvar lam=3: E[excess],0.0,units,inst1_baseline_mean_cvar_a0.90_lam3
+S4,high mean_cvar lam=3: MASD(Z) reduction,9.681274279728802,%,inst1_high_mean_cvar_a0.90_lam3
+S4,high mean_cvar lam=3: E[excess],0.0,units,inst1_high_mean_cvar_a0.90_lam3
+S4,low mean_masd lam=1: MASD(Z) reduction,19.02927427347963,%,inst1_low_mean_masd_ana_lam1
+S4,low mean_masd lam=1: E[excess],108.52124893301857,units,inst1_low_mean_masd_ana_lam1
+S4,baseline mean_masd lam=1: MASD(Z) reduction,16.727615773481993,%,inst1_baseline_mean_masd_ana_lam1
+S4,baseline mean_masd lam=1: E[excess],130.708182604555,units,inst1_baseline_mean_masd_ana_lam1
+S4,high mean_masd lam=1: MASD(Z) reduction,1.7311856298189914,%,inst1_high_mean_masd_ana_lam1
+S4,high mean_masd lam=1: E[excess],2.1481127987499346e-10,units,inst1_high_mean_masd_ana_lam1
+S4,low mean_masd lam=3: MASD(Z) reduction,34.942664277353096,%,inst1_low_mean_masd_ana_lam3
+S4,low mean_masd lam=3: E[excess],112.4989126730647,units,inst1_low_mean_masd_ana_lam3
+S4,baseline mean_masd lam=3: MASD(Z) reduction,29.38855319236695,%,inst1_baseline_mean_masd_ana_lam3
+S4,baseline mean_masd lam=3: E[excess],138.49233195344263,units,inst1_baseline_mean_masd_ana_lam3
+S4,high mean_masd lam=3: MASD(Z) reduction,20.851243103049526,%,inst1_high_mean_masd_ana_lam3
+S4,high mean_masd lam=3: E[excess],118.54964788433752,units,inst1_high_mean_masd_ana_lam3
+S4,low centered_cvar lam=1: MASD(Z) reduction,-1.4339510380423695,%,inst1_low_centered_cvar_a0.90_lam1
+S4,low centered_cvar lam=1: E[excess],707.8741244792903,units,inst1_low_centered_cvar_a0.90_lam1
+S4,baseline centered_cvar lam=1: MASD(Z) reduction,-3.944507531067914,%,inst1_baseline_centered_cvar_a0.90_lam1
+S4,baseline centered_cvar lam=1: E[excess],707.6000448509086,units,inst1_baseline_centered_cvar_a0.90_lam1
+S4,high centered_cvar lam=1: MASD(Z) reduction,-9.629938552223505,%,inst1_high_centered_cvar_a0.90_lam1
+S4,high centered_cvar lam=1: E[excess],733.3592936372181,units,inst1_high_centered_cvar_a0.90_lam1
+S4,low centered_cvar lam=3: MASD(Z) reduction,19.549007444451277,%,inst1_low_centered_cvar_a0.90_lam3
+S4,low centered_cvar lam=3: E[excess],687.5247902469674,units,inst1_low_centered_cvar_a0.90_lam3
+S4,baseline centered_cvar lam=3: MASD(Z) reduction,11.425190416175237,%,inst1_baseline_centered_cvar_a0.90_lam3
+S4,baseline centered_cvar lam=3: E[excess],707.6000448507962,units,inst1_baseline_centered_cvar_a0.90_lam3
+S4,high centered_cvar lam=3: MASD(Z) reduction,1.1885435115101566,%,inst1_high_centered_cvar_a0.90_lam3
+S4,high centered_cvar lam=3: E[excess],697.533992549351,units,inst1_high_centered_cvar_a0.90_lam3
